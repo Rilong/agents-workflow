@@ -5,7 +5,7 @@ A Claude Code plugin (`wf`) for building Laravel + Inertia + Vue features with s
 ## The workflow
 
 ```
-request ─► Plan (team: ba + devil) ─► you approve plan + test list
+request ─► Grill (you + Claude, in rounds → spec) ─► Plan (team: ba + devil) ─► you approve plan + test list
         ─► Build, per step (team: tester + developer): RED → GREEN → REFACTOR → VERIFY
         ─► Review (reviewer) ─► Handoff (commit message draft, no auto-commit)
 ```
@@ -26,6 +26,7 @@ The "May write" column is enforced by the `tdd-guard` hook ([`scripts/tdd-guard.
 | Skill | Purpose |
 |---|---|
 | `agent-orchestration` | The pipeline the lead follows |
+| `grill` | Rounds of questions until you and Claude share one understanding; writes the spec, glossary terms and ADRs (adapted from Matt Pocock's skills, MIT) |
 | `tdd` | Red → green → refactor rules and what to test |
 | `writing-plans` | Plan format: steps as vertical slices, each opening with its tests |
 | `executing-plans` | Runs a plan part by part through the TDD cycle, ticking its checklist |

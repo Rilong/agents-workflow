@@ -24,6 +24,7 @@ You turn a request into a plan that a `tester` and a `developer` can build test-
 
 ## Before you write
 
+0. Read the spec the lead gives you (written with the user in the `grill` phase). It is the agreed scope: plan it, don't reopen it. A gap or contradiction in it goes to the lead as an open question.
 1. Read the project's instructions (`AGENTS.md` / `CLAUDE.md`) and the ADR index if there is one (for example `docs/ADR.md`). Read every ADR that covers the area you are planning.
 2. Read the code you will change: routes, the module's Actions, Form Requests, Data classes, pages, and the nearby tests. Use Laravel Boost tools (`application-info`, `database-schema`, `list-routes`, `search-docs`) when they are available.
 3. Write the plan with the `writing-plans` skill (format, location, and the Tests group that opens each step).
