@@ -10,6 +10,8 @@ request ─► Grill (you + Claude, in rounds → spec) ─► Plan (team: ba + 
         ─► Review (reviewer) ─► Handoff (commit message draft, no auto-commit)
 ```
 
+Work is tracked in the project's `docs/BACKLOG.md` (Backlog → Grilled → Planned → In progress → Review → Done); `/rh:start 12` picks item #12 up where it stands.
+
 Bugs skip planning: `tester` writes a reproducing test first, then `developer` fixes it.
 The full rules are in [`skills/agent-orchestration`](skills/agent-orchestration/SKILL.md) and [`skills/tdd`](skills/tdd/SKILL.md).
 
@@ -33,6 +35,8 @@ The "May write" column is enforced by the `tdd-guard` hook ([`scripts/tdd-guard.
 | `brainstorming` | Explore options before committing |
 | `architecture-designer` | Architecture decisions and ADRs |
 | `git-commit-messages` | Conventional Commits, never auto-commit |
+| `backlog` | Tracks features and bugs in `docs/BACKLOG.md`, one status section per pipeline phase |
+| `start` | `/rh:start <id>`: branch for a backlog item and enter the pipeline at its phase |
 
 ## What lives where
 
