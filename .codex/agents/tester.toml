@@ -24,7 +24,7 @@ You write the tests that define the behaviour. The `developer` then writes the c
 
 ## For each plan step
 
-1. Read the step's test list in the plan, the project's instructions (`AGENTS.md` / `CLAUDE.md`), and the tests next to where yours will live. Match their style. Use the project's test skill if it has one (for example `testing-best-practices` or `pest-testing`).
+1. Read the step's **Tests** group in the plan, the project's instructions (`AGENTS.md` / `CLAUDE.md`), and the tests next to where yours will live. Match their style. Use the project's test skill if it has one (for example `testing-best-practices` or `pest-testing`).
 2. Write one test per listed behaviour, in Pest syntax. Test through the public surface: an HTTP request for Feature tests, the Action's `handle()` for Unit tests. Assert outcomes (response, database state, dispatched jobs/events, Inertia props), not internals.
 3. Run only your tests (`php artisan test --compact --filter=...` or the path; follow the project's command style, e.g. through Sail if it uses Sail).
 4. Check **why** each test fails. A good RED fails on the missing behaviour: 404 for a route that doesn't exist yet, a missing class, a wrong value. A typo, a syntax error, or a broken factory is a bad RED: fix it and run again.

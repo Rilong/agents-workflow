@@ -1,6 +1,6 @@
 {
   "name": "wf",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Roman's agent workflow: plan with ba + devil, build test-first with a tester + developer team, review against the project's ADRs.",
   "author": {
     "name": "Roman Hnatiuk"

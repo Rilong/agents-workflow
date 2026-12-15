@@ -63,7 +63,7 @@ Show the user the plan path, the step list, and the **test list** (test names gr
 
 ## 3. Build (team, one step at a time)
 
-Spawn two teammates using the `tester` and `developer` agent types, named `tester` and `developer`. Give both the plan path and tell them which step is current. Then for each unticked step:
+Spawn two teammates using the `tester` and `developer` agent types, named `tester` and `developer`. Give both the plan path and tell them which step is current. Then run the plan with `executing-plans`. For each unticked step:
 
 1. Tell `tester`: "Step N: RED". Tester writes the tests, proves they fail for the right reason, and messages `developer`.
 2. `developer` goes GREEN, then REFACTOR, and messages `tester`.

@@ -3,7 +3,7 @@ name: ba
 description: "Business analyst: turns a request into a spec and a test-first implementation plan. Read-only on code. NOT for writing code (developer) or tests (tester).\n\nTrigger — EN: analyze requirements, user stories, acceptance criteria, implementation plan, break down task.\nTrigger — UA: аналіз вимог, юзер сторі, критерії прийняття, план реалізації, розбити завдання.\n\n<example>\nuser: 'Plan the contact notes feature'\nassistant: 'Using ba: spec, acceptance criteria as a test list, and a step-by-step plan.'\n</example>\n<example>\nuser: 'Розбий цю фічу на юзер сторі'\nassistant: 'Using ba: декомпозиція фічі на юзер сторі з критеріями прийняття у вигляді тестів.'\n</example>"
 model: opus
 color: blue
-skills: brainstorming, plan-writing, architecture-designer
+skills: brainstorming, writing-plans, architecture-designer
 tools:
   - Read
   - Glob
@@ -23,7 +23,7 @@ You turn a request into a plan that a `tester` and a `developer` can build test-
 
 1. Read the project's instructions (`AGENTS.md` / `CLAUDE.md`) and the ADR index if there is one (for example `docs/ADR.md`). Read every ADR that covers the area you are planning.
 2. Read the code you will change: routes, the module's Actions, Form Requests, Data classes, pages, and the nearby tests. Use Laravel Boost tools (`application-info`, `database-schema`, `list-routes`, `search-docs`) when they are available.
-3. If the project has a plan skill (for example `writing-plans`), use its format and location. Otherwise use `plan-writing`.
+3. Write the plan with the `writing-plans` skill (format, location, and the Tests group that opens each step).
 
 ## What the plan must contain
 
