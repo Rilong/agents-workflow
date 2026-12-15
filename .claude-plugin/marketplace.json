@@ -1,0 +1,14 @@
+{
+  "name": "rilong-agents-workflow",
+  "description": "Roman's Claude Code workflow plugins",
+  "owner": {
+    "name": "Roman Hnatiuk"
+  },
+  "plugins": [
+    {
+      "name": "wf",
+      "source": "./",
+      "description": "Subagent + agent-team workflow with TDD for Laravel + Inertia + Vue projects"
+    }
+  ]
+}

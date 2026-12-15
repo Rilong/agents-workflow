@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Copy the Codex version of the workflow into a project.
+#   scripts/install-codex.sh /path/to/project
+# Agents go to <project>/.codex/agents/, skills to <project>/.agents/skills/.
+# Re-run after updating this repo. Existing files with the same names are overwritten.
+set -euo pipefail
+
+target="${1:?usage: install-codex.sh /path/to/project}"
+here="$(cd "$(dirname "$0")/.." && pwd)"
+
+mkdir -p "$target/.codex/agents" "$target/.agents/skills"
+cp "$here"/.codex/agents/*.toml "$target/.codex/agents/"
+for skill in "$here"/skills/*/; do
+  name="$(basename "$skill")"
+  rm -rf "$target/.agents/skills/$name"
+  cp -R "$skill" "$target/.agents/skills/$name"
+done
+
+if [ ! -f "$target/.codex/config.toml" ]; then
+  cp "$here/.codex/config.toml" "$target/.codex/config.toml"
+fi
+
+echo "Installed Codex agents and skills into $target"
