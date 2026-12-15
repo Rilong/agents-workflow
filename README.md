@@ -1,6 +1,6 @@
 # agents-workflow
 
-A Claude Code plugin (`wf`) for building Laravel + Inertia + Vue features with subagents, agent teams and TDD. The same agents are generated for Codex.
+A Claude Code plugin (`rh`) for building Laravel + Inertia + Vue features with subagents, agent teams and TDD. The same agents are generated for Codex.
 
 ## The workflow
 
@@ -47,10 +47,10 @@ In the project, merge [`templates/claude-settings.json`](templates/claude-settin
 
 ```
 /plugin marketplace add Rilong/agents-workflow
-/plugin install wf@rilong-agents-workflow
+/plugin install rh@rilong-agents-workflow
 ```
 
-Update with `/plugin marketplace update rilong-agents-workflow`. Agents are named `wf:ba`, `wf:tester`, …; skills run as `/wf:tdd`, `/wf:agent-orchestration`, ….
+Update with `/plugin marketplace update rilong-agents-workflow`. Agents are named `rh:ba`, `rh:tester`, …; skills run as `/rh:tdd`, `/rh:agent-orchestration`, ….
 
 Develop the plugin locally with `claude --plugin-dir /path/to/agents-workflow` and check it with `claude plugin validate .`.
 

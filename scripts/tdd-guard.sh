@@ -9,7 +9,7 @@
 set -euo pipefail
 
 if ! command -v jq >/dev/null 2>&1; then
-  echo "wf tdd-guard: jq not found, role guard skipped" >&2
+  echo "rh tdd-guard: jq not found, role guard skipped" >&2
   exit 0
 fi
 
@@ -17,7 +17,7 @@ input="$(cat)"
 agent_type="$(jq -r '.agent_type // empty' <<<"$input")"
 [ -z "$agent_type" ] && exit 0
 
-role="${agent_type##*:}" # "wf:tester" -> "tester"
+role="${agent_type##*:}" # "rh:tester" -> "tester"
 file="$(jq -r '.tool_input.file_path // .tool_input.notebook_path // empty' <<<"$input")"
 [ -z "$file" ] && exit 0
 

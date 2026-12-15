@@ -10,12 +10,12 @@ check() { # agent_type file expected(allow|deny)
   if [ "$got" = "$3" ]; then echo "PASS $1 $2 → $got"; else echo "FAIL $1 $2 → $got (want $3)"; fail=1; fi
 }
 
-check wf:tester    /p/tests/Feature/ContactTest.php allow
-check wf:tester    /p/app/Domain/Contacts/Actions/X.php deny
-check wf:developer /p/app/Domain/Contacts/Actions/X.php allow
-check wf:developer /p/tests/Unit/XTest.php deny
-check wf:ba        /p/docs/features/x/x-plan.md allow
-check wf:ba        /p/app/X.php deny
+check rh:tester    /p/tests/Feature/ContactTest.php allow
+check rh:tester    /p/app/Domain/Contacts/Actions/X.php deny
+check rh:developer /p/app/Domain/Contacts/Actions/X.php allow
+check rh:developer /p/tests/Unit/XTest.php deny
+check rh:ba        /p/docs/features/x/x-plan.md allow
+check rh:ba        /p/app/X.php deny
 check ""           /p/tests/Unit/XTest.php allow
 check Explore      /p/tests/Unit/XTest.php allow
 exit $fail

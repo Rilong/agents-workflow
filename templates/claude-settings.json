@@ -11,6 +11,6 @@
     }
   },
   "enabledPlugins": {
-    "wf@rilong-agents-workflow": true
+    "rh@rilong-agents-workflow": true
   }
 }

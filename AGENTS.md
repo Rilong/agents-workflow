@@ -1,6 +1,6 @@
 # agents-workflow
 
-This repo is a Claude Code plugin (`wf`) and its own marketplace. See `README.md` for what it does.
+This repo is a Claude Code plugin (`rh`) and its own marketplace. See `README.md` for what it does.
 
 ## Layout
 

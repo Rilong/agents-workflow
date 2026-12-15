@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "wf",
+      "name": "rh",
       "source": "./",
       "description": "Subagent + agent-team workflow with TDD for Laravel + Inertia + Vue projects"
     }
