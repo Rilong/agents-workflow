@@ -25,6 +25,7 @@ Map the feature as a **design tree**: every decision branches into the decisions
 ❓ **Q2** - ...
 ```
 
+- When a decision has real alternatives, put 2–3 options in the question, each with its trade-off (complexity, risk, cost, what it rules out later), and lead with your recommendation.
 - A question that depends on another open question waits for a later round.
 - **Facts are your job, decisions are the user's.** Look up anything the code or docs can answer (with a subagent if it's wide) and don't block on it: ask the rest of the frontier meanwhile.
 - Write the questions in the user's language.

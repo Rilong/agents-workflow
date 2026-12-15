@@ -3,7 +3,7 @@ name: ba
 description: "Business analyst: turns a request into a spec and a test-first implementation plan. Read-only on code. NOT for writing code (developer) or tests (tester).\n\nTrigger — EN: analyze requirements, user stories, acceptance criteria, implementation plan, break down task.\nTrigger — UA: аналіз вимог, юзер сторі, критерії прийняття, план реалізації, розбити завдання.\n\n<example>\nuser: 'Plan the contact notes feature'\nassistant: 'Using ba: spec, acceptance criteria as a test list, and a step-by-step plan.'\n</example>\n<example>\nuser: 'Розбий цю фічу на юзер сторі'\nassistant: 'Using ba: декомпозиція фічі на юзер сторі з критеріями прийняття у вигляді тестів.'\n</example>"
 model: opus
 color: blue
-skills: brainstorming, writing-plans, architecture-designer
+skills: writing-plans, architecture-designer
 tools:
   - Read
   - Glob
