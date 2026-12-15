@@ -49,7 +49,7 @@ request
 
 ## Backlog
 
-Every feature and bug is an item in the project's backlog (see the `backlog` skill; `/rh:start <id>` enters this pipeline from an item). If the user asks for work that has no item, add one with their request as the title before step 1. Move the item's status at each gate below; only you edit the backlog.
+Every feature and bug is an item in the project's backlog (see the `backlog` skill; `/rh:start <id>` enters this pipeline from an item). If the user asks for work that has no item, add one with their request as the title (in the current stage, or the stage the user names) before step 1. Update the item's status tag at each gate below; only you edit the backlog.
 
 ## 0. Triage
 
@@ -59,7 +59,7 @@ Every feature and bug is an item in the project's backlog (see the `backlog` ski
 
 ## 1. Grill (you, with the user)
 
-Run the `grill` skill yourself: rounds of numbered questions with your recommended answers, until the user confirms a shared understanding. It ends with a spec file. Then move the item to **Grilled**, link the spec, and offer the grill's out-of-scope points as new backlog items. Skip only when a spec for this feature already exists and the user says it is current, or the user asks to skip.
+Run the `grill` skill yourself: rounds of numbered questions with your recommended answers, until the user confirms a shared understanding. It ends with a spec file. Then set the item to `grilled`, link the spec, and offer the grill's out-of-scope points as new backlog items. Skip only when a spec for this feature already exists and the user says it is current, or the user asks to skip.
 
 ## 2. Plan (team)
 
@@ -70,11 +70,11 @@ Spawn two teammates using the `ba` and `devil` agent types, named `ba` and `devi
 
 ## 3. Approve (hard gate)
 
-Show the user the plan path, the step list, and the **test list** (test names grouped by step). Ask for explicit approval. Edits the user asks for go back to `ba` (as a plain subagent is enough). Never start step 4 without approval. After approval, move the item to **Planned** and link the plan.
+Show the user the plan path, the step list, and the **test list** (test names grouped by step). Ask for explicit approval. Edits the user asks for go back to `ba` (as a plain subagent is enough). Never start step 4 without approval. After approval, set the item to `planned` and link the plan.
 
 ## 4. Build (team, one step at a time)
 
-Spawn two teammates using the `tester` and `developer` agent types, named `tester` and `developer`. Give both the plan path and tell them which step is current. Move the item to **In progress**. Then run the plan with `executing-plans`. For each unticked step:
+Spawn two teammates using the `tester` and `developer` agent types, named `tester` and `developer`. Give both the plan path and tell them which step is current. Set the item to `in progress`. Then run the plan with `executing-plans`. For each unticked step:
 
 1. Tell `tester`: "Step N: RED". Tester writes the tests, proves they fail for the right reason, and messages `developer`.
 2. `developer` goes GREEN, then REFACTOR, and messages `tester`.
@@ -85,7 +85,7 @@ Keep the same two teammates for the whole feature: they keep context between ste
 
 ## 5. Review
 
-Move the item to **Review**. Spawn `reviewer` as a plain subagent with the plan path and the base commit. For each **Must fix** / **Should fix** item: code issues go to `developer`, test issues go to `tester` (respawn as plain subagents if the team is gone). Behaviour changes still go RED first. Re-run the reviewer only if the fixes were substantial.
+Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan path and the base commit. For each **Must fix** / **Should fix** item: code issues go to `developer`, test issues go to `tester` (respawn as plain subagents if the team is gone). Behaviour changes still go RED first. Re-run the reviewer only if the fixes were substantial.
 
 ## 6. Handoff
 
@@ -93,7 +93,7 @@ Move the item to **Review**. Spawn `reviewer` as a plain subagent with the plan 
 - List follow-ups and anything out of scope.
 - Offer follow-ups as new backlog items; add only those the user approves.
 - Draft a commit message with `git-commit-messages`. Do not commit or push without the user's explicit go-ahead.
-- When the user says the work is committed or merged, move the item to **Done** with its PR.
+- When the user says the work is committed or merged, move the item to **Done** with its PR. If that was the last open item of the stage, follow the backlog skill's "Closing a stage".
 
 ## Without agent teams
 
