@@ -1,0 +1,10 @@
+{
+  "name": "rh",
+  "version": "0.7.0",
+  "description": "Roman's agent workflow: plan with ba + devil, build test-first with a tester + developer team, review against the project's ADRs.",
+  "author": {
+    "name": "Roman Hnatiuk"
+  },
+  "repository": "https://github.com/Rilong/agents-workflow",
+  "keywords": ["laravel", "inertia", "vue", "pest", "tdd", "agent-teams"]
+}

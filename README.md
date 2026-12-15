@@ -1,59 +1,68 @@
 # agents-workflow
 
-Claude Code configuration for a multi-agent development workflow built on Laravel 12 + Inertia.js + Vue 3.
+A Claude Code plugin (`rh`) for building Laravel + Inertia + Vue features with subagents, agent teams and TDD. The same agents are generated for Codex.
 
-## What This Is
+## The workflow
 
-This repo stores the `.claude/` configuration that drives automated, agent-assisted development. Instead of a single AI assistant doing everything, work is split across specialized agents that collaborate through a defined pipeline.
+```
+request ─► Grill (you + Claude, in rounds → spec) ─► Plan (team: ba + devil) ─► you approve plan + test list
+        ─► Build, per step (team: tester + developer): RED → GREEN → REFACTOR → VERIFY
+        ─► Review (reviewer) ─► Handoff (commit message draft, no auto-commit)
+```
 
-## Agents
+Work is tracked in the project's `docs/BACKLOG.md`, grouped into **stages** (each with a Goal and an Exit) plus an Inbox; each item carries a status tag (`backlog` → `grilled` → `planned` → `in progress` → `review` → Done). `/rh:start 12` picks item #12 up where it stands.
 
-| Agent       | Model  | Role |
-|-------------|--------|------|
-| `ba`        | Opus   | Business Analyst — requirements, user stories, phased implementation plans |
-| `devil`     | Opus   | Devil's Advocate — read-only critic of BA plans |
-| `developer` | Sonnet | Full-stack implementer — Laravel Actions, Form Requests, Vue/Inertia pages |
-| `tester`    | Sonnet | Testing specialist — Pest PHP, feature/unit/mutation tests, TDD |
+Bugs skip planning: `tester` writes a reproducing test first, then `developer` fixes it.
+The full rules are in [`skills/agent-orchestration`](skills/agent-orchestration/SKILL.md) and [`skills/tdd`](skills/tdd/SKILL.md).
 
-## Skills
+| Agent | Model | Role | May write |
+|---|---|---|---|
+| `ba` | opus | Spec + step plan with a test list | `docs/` only |
+| `devil` | opus | Read-only critic of the plan and its tests | nothing |
+| `tester` | sonnet | RED: failing Pest tests; VERIFY after green | `tests/` only |
+| `developer` | sonnet | GREEN + REFACTOR | everything except `tests/` |
+| `reviewer` | opus | Read-only review against plan, ADRs, AGENTS.md | nothing |
 
-| Skill                     | Purpose |
-|---------------------------|---------|
-| `agent-orchestration`     | Multi-agent pipeline for non-trivial features |
-| `architecture-designer`   | System architecture decisions |
-| `brainstorming`           | Explore approaches before committing |
-| `git-commit-messages`     | Conventional Commits style |
-| `inertia-vue-development` | Inertia v3 + Vue 3 pages, forms, navigation |
-| `laravel-architecture`    | Laravel system-design guidance |
-| `laravel-best-practices`  | Idiomatic Laravel patterns, performance, security |
-| `phpunit-testing`         | Pest PHP tests |
-| `plan-writing`            | Structured plans with dependencies & verification |
-| `tailwindcss-development` | Tailwind CSS utilities and patterns |
-| `ziggy-development`       | Laravel routes for the frontend via Ziggy |
+The "May write" column is enforced by the `tdd-guard` hook ([`scripts/tdd-guard.sh`](scripts/tdd-guard.sh), needs `jq`). It covers file edits only; it is a guardrail, not a sandbox.
 
-## Tech Stack
+| Skill | Purpose |
+|---|---|
+| `agent-orchestration` | The pipeline the lead follows |
+| `grill` | Rounds of questions until you and Claude share one understanding; writes the spec, glossary terms and ADRs (adapted from Matt Pocock's skills, MIT) |
+| `tdd` | Red → green → refactor rules and what to test |
+| `writing-plans` | Plan format: steps as vertical slices, each opening with its tests |
+| `executing-plans` | Runs a plan part by part through the TDD cycle, ticking its checklist |
+| `architecture-designer` | Architecture decisions and ADRs |
+| `git-commit-messages` | Conventional Commits, never auto-commit |
+| `backlog` | Tracks features and bugs in `docs/BACKLOG.md`, grouped into stages; plans and closes stages with the user |
+| `start` | `/rh:start <id>`: branch for a backlog item and enter the pipeline at its phase |
 
-| Layer    | Technology |
-|----------|-----------|
-| Backend  | Laravel 12, PHP 8.4 |
-| Frontend | Vue 3 (Composition API), TypeScript |
-| Bridge   | Inertia.js v3 |
-| Routing  | Ziggy |
-| Styling  | Tailwind CSS |
-| Runtime  | Docker via Laravel Sail |
+## What lives where
 
-## Workflow
+The plugin holds only the **process**. Everything about a specific project stays in that project:
 
-1. **BA agent** analyzes requirements → writes plan to `docs/`
-2. **Devil agent** critiques the plan via `SendMessage`
-3. **Developer agent** implements backend + frontend
-4. **Tester agent** writes Pest tests
+- Stack skills (`laravel-best-practices`, `inertia-vue-development`, `wayfinder-development`, `tailwindcss-development`, `testing-best-practices`, …) come from **Laravel Boost** in the project.
+- Project rules (architecture, conventions, check commands) live in the project's **`AGENTS.md` / `CLAUDE.md`** and **ADRs**. Agents read them first, and they win over the plugin.
 
-See `agent-orchestration` skill for the full pipeline.
+## Install (Claude Code)
 
-## Key Rules
+In the project, merge [`templates/claude-settings.json`](templates/claude-settings.json) into `.claude/settings.json`. It enables agent teams, registers this repo as a marketplace and enables the plugin, so Claude Code offers to install it when the project is opened. Or by hand:
 
-- All commands run via Laravel Sail (`./vendor/bin/sail ...`)
-- Strict PHP (`declare(strict_types=1)`, full type hints, PHP 8.4)
-- Plans written to `docs/YYYY-MM-DD-feature-name.md` before any implementation
-- Migrations, models, controllers created via `artisan make:*` — never manually
+```
+/plugin marketplace add Rilong/agents-workflow
+/plugin install rh@rilong-agents-workflow
+```
+
+Update with `/plugin marketplace update rilong-agents-workflow`. Agents are named `rh:ba`, `rh:tester`, …; skills run as `/rh:tdd`, `/rh:agent-orchestration`, ….
+
+Develop the plugin locally with `claude --plugin-dir /path/to/agents-workflow` and check it with `claude plugin validate .`.
+
+## Install (Codex)
+
+Codex has no agent teams, SendMessage or plugin hooks, so it runs the same pipeline with plain subagents (see "Without agent teams" in the orchestration skill).
+
+```
+scripts/install-codex.sh /path/to/project
+```
+
+This copies `.codex/agents/*.toml` and the skills into the project. The `.toml` files are generated from `agents/*.md`: after editing an agent, run `python3 scripts/build-codex.py`.

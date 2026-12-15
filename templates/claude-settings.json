@@ -1,0 +1,16 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "extraKnownMarketplaces": {
+    "rilong-agents-workflow": {
+      "source": {
+        "source": "github",
+        "repo": "Rilong/agents-workflow"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "rh@rilong-agents-workflow": true
+  }
+}
