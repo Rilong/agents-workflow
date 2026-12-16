@@ -18,4 +18,34 @@ check rh:ba        /p/docs/features/x/x-plan.md allow
 check rh:ba        /p/app/X.php deny
 check ""           /p/tests/Unit/XTest.php allow
 check Explore      /p/tests/Unit/XTest.php allow
+
+# Bash freeze: developer commands that touch tests/ are reverted after they run.
+proj="$(mktemp -d)"
+export TMPDIR="$(mktemp -d)"
+trap 'rm -rf "$proj" "$TMPDIR"' EXIT
+
+bash_case() { # name agent_type command expected(kept|reverted)
+  rm -rf "$proj/tests" "$proj/app"
+  mkdir -p "$proj/tests/Unit" "$proj/app"
+  echo 'expect(1)->toBe(1);' >"$proj/tests/Unit/XTest.php"
+  before="$(cd "$proj" && find tests -type f -exec cat {} + | sha256sum)"
+  ev() { printf '{"hook_event_name":"%s","agent_type":"%s","session_id":"s","tool_use_id":"t","cwd":"%s","tool_name":"Bash","tool_input":{"command":"x"}}' "$1" "$2" "$proj"; }
+  ev PreToolUse "$2" | CLAUDE_PROJECT_DIR="$proj" "$guard" >/dev/null
+  (cd "$proj" && bash -c "$3")
+  out="$(ev PostToolUse "$2" | CLAUDE_PROJECT_DIR="$proj" "$guard")"
+  after="$(cd "$proj" && find tests -type f -exec cat {} + 2>/dev/null | sha256sum)"
+  if [[ "$out" == *'"block"'* && "$before" == "$after" ]]; then got=reverted
+  elif [ -z "$out" ]; then got=kept
+  else got="broken (out=$out)"; fi
+  if [ "$got" = "$4" ]; then echo "PASS bash $2 $1 → $got"; else echo "FAIL bash $2 $1 → $got (want $4)"; fail=1; fi
+}
+
+bash_case "sed -i"      rh:developer "sed -i 's/1)/2)/' tests/Unit/XTest.php"      reverted
+bash_case "redirect"    rh:developer "echo '' > tests/Unit/XTest.php"              reverted
+bash_case "tee new"     rh:developer "echo x | tee tests/Unit/NewTest.php >/dev/null" reverted
+bash_case "rm"          rh:developer "rm tests/Unit/XTest.php"                     reverted
+bash_case "rm -rf dir"  rh:developer "rm -rf tests"                                reverted
+bash_case "app write"   rh:developer "echo '<?php' > app/X.php"                    kept
+bash_case "read tests"  rh:developer "cat tests/Unit/XTest.php >/dev/null"         kept
+bash_case "tester edit" rh:tester    "echo '' > tests/Unit/XTest.php"              kept
 exit $fail

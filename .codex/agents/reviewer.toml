@@ -20,10 +20,21 @@ The lead gives you the plan path and the base commit or branch. Read the plan, `
 ## Check, in this order
 
 1. **Spec**: every behaviour in the plan's test list has a test, and every test maps to the plan. Flag scope creep both ways.
-2. **Tests are honest**: they assert behaviour, not implementation; nothing is skipped or weakened; external services are faked; no test passes for the wrong reason (for example an assertion on an empty collection).
+2. **Tests are honest**: they assert behaviour, not implementation, and external services are faked. Go through the test checklist below.
 3. **Project rules and ADRs**: layering (thin controllers, Actions return data, validation in Form Requests), naming, DTOs, enums, migrations, routes on the frontend. Quote the rule or ADR you rely on.
 4. **Correctness and safety**: authorization on every entry point, N+1 queries, transactions, race conditions, mass assignment, secrets or personal data in logs.
 5. **Checks**: run the project's full check command (for example `composer ci:check`) and report its result.
+
+## Test checklist
+
+A green suite proves nothing if the tests were bent to pass. Check each item and report every miss as **Must fix**.
+
+- [ ] **Nothing skipped or disabled.** Search the diff and the touched test files for `skip`, `todo`, `only`, `markTestSkipped`, `markTestIncomplete`, `@group` or `exclude` changes, early `return`s, commented-out tests, and tests that exist at the base but are gone now.
+- [ ] **No weakened asserts.** Compare each test with its RED version (`git log -p -- <test file>`). Flag an assertion that was removed, an exact check turned loose (`toBe` → `toBeTruthy`, `assertSame` → `assertNotNull`, a count turned into `>= 0`), or an expected value changed to match what the code now returns. Every test must assert something; a test with no assertion or only `assertTrue(true)` fails this item.
+- [ ] **The unit under test is real.** Mocks, fakes and partial mocks stop at the edges (HTTP, queue, mail, AI SDK, clock). A test that mocks or stubs the class or method it is about tests nothing.
+- [ ] **RED failed for the right reason.** The tester's RED handover lists a failure reason per test. Each must be the missing behaviour (missing route or class, wrong value), not a syntax error, a broken factory or a typo. If the handover is missing, ask the lead for it.
+- [ ] **No test passes vacuously.** For example an assertion on an empty collection, a loop over zero items, or a `try` that swallows the failing assertion.
+- [ ] **The whole file passes, not one test.** Run every touched test file in full, without `--filter`, so a test that breaks its neighbours or only passes alone shows up.
 
 ## Report
 

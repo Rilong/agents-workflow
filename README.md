@@ -23,7 +23,7 @@ The full rules are in [`skills/agent-orchestration`](skills/agent-orchestration/
 | `developer` | sonnet | GREEN + REFACTOR | everything except `tests/` |
 | `reviewer` | opus | Read-only review against plan, ADRs, AGENTS.md | nothing |
 
-The "May write" column is enforced by the `tdd-guard` hook ([`scripts/tdd-guard.sh`](scripts/tdd-guard.sh), needs `jq`). It covers file edits only; it is a guardrail, not a sandbox.
+The "May write" column is enforced by the `tdd-guard` hook ([`scripts/tdd-guard.sh`](scripts/tdd-guard.sh), needs `jq`). It blocks file edits outside the role, and for `developer` it also freezes `tests/` against Bash: if a command changes anything there (`sed -i`, a redirect, `tee`, `cp`, `mv`, `rm`, `git checkout`), the hook restores `tests/` and tells the developer. It is a guardrail, not a sandbox.
 
 | Skill | Purpose |
 |---|---|
