@@ -61,8 +61,6 @@ An item is ready for `/rh:start` when it passes every rule below. If one fails, 
 6. **First slice of a stage is a tracer bullet.** The thinnest end-to-end path; every later item enriches it.
 7. **Not smaller than its meaning.** Don't split below what the user can see work. Exception: a `chore` for infrastructure other items can't start without (CI, app skeleton).
 
-A requirement every item must meet (a mobile layout, a no-AI mode) is not an item of its own: propose adding it to the project's `AGENTS.md` / `CLAUDE.md`, which every agent reads, so each item is built with it from the start.
-
 **Split flags**: "and" or a comma in the title; more than 3 acceptance criteria or several independent rules; the plan needs more than 5 behaviour steps; the item touches more than one module without need.
 
 **When to check**: whenever an item is proposed (by the user, at the end of a grill, after review) and when stages are planned. An oversized item is proposed already split, with the [splitting patterns](splitting.md) applied: list the slices with type, title and stage, the first slice first, and add them only with the user's yes. The user can also ask to split an existing item ("split item 7"): replace it with its slices, the first keeping its ID, and take new IDs for the rest.
