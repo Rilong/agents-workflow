@@ -18,7 +18,7 @@ Use the location the project's instructions name, if any. Otherwise `docs/featur
 
 ## Format
 
-Copy [`spec-template.md`](spec-template.md) and fill it, in English. Sections, in this order, all required (write `—` under a section that has nothing):
+Copy [`skeleton.md`](skeleton.md) and fill it, in English. Sections, in this order, all required (write `—` under a section that has nothing):
 
 1. **Title**: `# <Feature>: spec`.
 2. **Goal**: 2–3 sentences on what the user gets and why.
