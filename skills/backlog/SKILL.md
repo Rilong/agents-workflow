@@ -64,7 +64,7 @@ An item is ready for `/rh:start` when it passes every rule below. If one fails, 
 
 A requirement shared by the whole stage goes in the stage's **Done when** line, not in an item of its own, so every item is built with it from the start.
 
-**Split flags**: "and" or a comma in the title; grill ends with more than 3 acceptance criteria or several independent rules; the plan needs more than 5 behaviour steps or ~12 tests; the item touches more than one module without need.
+**Split flags**: "and" or a comma in the title; more than 3 acceptance criteria or several independent rules; the plan needs more than 5 behaviour steps or ~12 tests; the item touches more than one module without need.
 
 **When to check**: whenever an item is proposed (by the user, at the end of a grill, after review) and when stages are planned. An oversized item is proposed already split, with the [splitting patterns](splitting.md) applied: list the slices with type, title and stage, the first slice first, and add them only with the user's yes. The user can also ask to split an existing item ("split item 7"): replace it with its slices, the first keeping its ID, and take new IDs for the rest.
 
