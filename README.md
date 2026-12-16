@@ -35,7 +35,7 @@ The "May write" column is enforced by the `tdd-guard` hook ([`scripts/tdd-guard.
 | `executing-plans` | Runs a plan part by part through the TDD cycle, ticking its checklist |
 | `architecture-designer` | Architecture decisions and ADRs |
 | `git-commit-messages` | Conventional Commits, never auto-commit |
-| `backlog` | Tracks features and bugs in `docs/BACKLOG.md`, grouped into stages; plans and closes stages with the user |
+| `backlog` | Tracks features and bugs in `docs/BACKLOG.md`, grouped into stages; keeps items to one thin vertical slice and splits oversized ones; plans and closes stages with the user |
 | `start` | `/rh:start <id>`: branch for a backlog item and enter the pipeline at its phase |
 
 ## What lives where
