@@ -58,8 +58,7 @@ An item is ready for `/rh:start` when it passes every rule below. If one fails, 
 3. **Checked by hand in 2 minutes.** It has 1–3 acceptance criteria the user can check by hand.
 4. **Fits one agent session.** Rough limits: a plan of up to 5 behaviour steps, a PR the user reviews in one sitting (up to ~400 changed lines and ~15 files, generated code excluded). The project's `AGENTS.md` / `CLAUDE.md` may set its own limits; theirs win.
 5. **INVEST.** Independent (doable without an unfinished neighbour, apart from explicit dependencies), negotiable, valuable, estimable, small, testable.
-6. **First slice of a stage is a tracer bullet.** The thinnest end-to-end path; every later item enriches it.
-7. **Not smaller than its meaning.** Don't split below what the user can see work. Exception: a `chore` for infrastructure other items can't start without (CI, app skeleton).
+6. **Not smaller than its meaning.** Don't split below what the user can see work. Exception: a `chore` for infrastructure other items can't start without (CI, app skeleton).
 
 **Split flags**: "and" or a comma in the title; more than 3 acceptance criteria or several independent rules; the plan needs more than 5 behaviour steps; the item touches more than one module without need.
 
