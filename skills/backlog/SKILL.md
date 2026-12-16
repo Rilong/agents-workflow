@@ -20,7 +20,6 @@ Next ID: 8 · Current stage: 1
 
 Goal: I paste a chat screenshot and get three reply options.
 Exit: works on my iPhone; deployed.
-Done when: every screen works from 390 px wide.
 
 - **#3** feat: Screenshot → reply suggestions · `in progress` · [spec](features/2026-12-16-reply-suggestions/reply-suggestions-spec.md) · [plan](features/2026-12-16-reply-suggestions/reply-suggestions-plan.md) · branch `feat/3-reply-suggestions`
 - **#4** feat: Contacts list · `planned` · [plan](…)
@@ -43,7 +42,7 @@ Exit: notes are used in suggestions and visible on the contact.
 ```
 
 - **Header**: `Next ID` is the next free number (take it, increment it, never reuse an ID). `Current stage` is the lowest stage that isn't closed.
-- **Stage section**: `## Stage <N>: <name>`, then **Goal** (what the user can do once the stage is closed), **Exit** (the checkable condition that closes it) and, optionally, **Done when** (the stage's Definition of Done: requirements every item in the stage meets, such as a mobile layout or a no-AI mode). Items below, most urgent first.
+- **Stage section**: `## Stage <N>: <name>`, then **Goal** (what the user can do once the stage is closed), **Exit** (the checkable condition that closes it). Items below, most urgent first.
 - **Item line**: `**#<id>** <type>: <title> · \`<status>\` · <links>`. Type is `feat`, `bug` or `chore`. Title is what the user gets, in a few words; details belong in the spec. Links are added as they appear: spec, plan, branch, PR, relative to `docs/`. An item without a spec may carry one indented line of notes.
 - **Inbox**: items not yet assigned to a stage.
 - **Done**: finished items move here, newest on top, keeping their stage name and PR.
@@ -62,7 +61,7 @@ An item is ready for `/rh:start` when it passes every rule below. If one fails, 
 6. **First slice of a stage is a tracer bullet.** The thinnest end-to-end path; every later item enriches it.
 7. **Not smaller than its meaning.** Don't split below what the user can see work. Exception: a `chore` for infrastructure other items can't start without (CI, app skeleton).
 
-A requirement shared by the whole stage goes in the stage's **Done when** line, not in an item of its own, so every item is built with it from the start.
+A requirement every item must meet (a mobile layout, a no-AI mode) is not an item of its own: propose adding it to the project's `AGENTS.md` / `CLAUDE.md`, which every agent reads, so each item is built with it from the start.
 
 **Split flags**: "and" or a comma in the title; more than 3 acceptance criteria or several independent rules; the plan needs more than 5 behaviour steps; the item touches more than one module without need.
 
@@ -92,4 +91,4 @@ A **bug** skips `grilled` and `planned`: `backlog` → `in progress` (reproducin
 
 ## Planning stages
 
-When the user asks to plan or re-plan the stages, run the `grill` skill with the product docs (PRD, existing backlog) as input. Questions to settle: how many stages (3–5 is usual), each stage's Goal, Exit and Done when, which items belong where, and what is deliberately left for later. Check every item against [Item size](#item-size) and propose splits in the same round. Write the stage sections only after the user confirms the whole split.
+When the user asks to plan or re-plan the stages, run the `grill` skill with the product docs (PRD, existing backlog) as input. Questions to settle: how many stages (3–5 is usual), each stage's Goal and Exit, which items belong where, and what is deliberately left for later. Check every item against [Item size](#item-size) and propose splits in the same round. Write the stage sections only after the user confirms the whole split.
