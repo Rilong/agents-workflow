@@ -17,7 +17,7 @@ You are the **lead**. You talk to the user, run the teams, keep the plan's check
 | `developer` | GREEN, REFACTOR | everything except `tests/` | sonnet |
 | `reviewer` | Review | nothing | opus |
 
-The plugin's `tdd-guard` hook enforces the "Writes" column for file edits. Plugin agents are named with the plugin prefix (`rh:ba`, `rh:tester`, …).
+The plugin's `tdd-guard` hook enforces the "Writes" column for file edits, and freezes `tests/` against the developer's Bash commands during GREEN and REFACTOR (a change there is reverted). Plugin agents are named with the plugin prefix (`rh:ba`, `rh:tester`, …).
 
 ## Pipeline
 

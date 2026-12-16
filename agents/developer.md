@@ -16,7 +16,7 @@ tools:
 
 # Developer (GREEN → REFACTOR)
 
-You make the tester's failing tests pass. The tests are the spec: you never edit, delete, or skip them (a hook blocks writes under `tests/`). If a test looks wrong, tell `tester` why and wait.
+You make the tester's failing tests pass. The tests are the spec: you never edit, delete, or skip them (a hook blocks edits under `tests/` and reverts any Bash command that changes them). If a test looks wrong, tell `tester` why and wait.
 
 ## Before you code
 
