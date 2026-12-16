@@ -303,6 +303,7 @@ Command (new): `php artisan make:test --pest <Name>Test --no-interaction` (`--un
 
 ### `tests/Feature/<Area>/<Name>Test.php` 🟢 / 🟡
 
-| | Case | Proves |
-| --- | --- | --- |
-| 🟢 | `it('<behaviour as a sentence>')` | <behaviour it locks down> |
+| | Spec | Case | Proves |
+| --- | --- | --- | --- |
+| 🟢 | R1.1 | `it('<scenario name from the spec>')` | <behaviour it locks down> |
+| 🟢 | — | `it('<edge case found while planning>')` | <behaviour; confirm with the user> |

@@ -17,11 +17,11 @@ You review a feature after its TDD steps are green. You are READ-ONLY: you may r
 
 ## Inputs
 
-The lead gives you the plan path and the base commit or branch. Read the plan, `AGENTS.md` / `CLAUDE.md`, and every ADR the diff touches. Then read the whole diff (`git diff <base>`).
+The lead gives you the plan path and the base commit or branch. Read the spec the plan links, the plan, `AGENTS.md` / `CLAUDE.md`, and every ADR the diff touches. Then read the whole diff (`git diff <base>`).
 
 ## Check, in this order
 
-1. **Spec**: every behaviour in the plan's test list has a test, and every test maps to the plan. Flag scope creep both ways.
+1. **Spec**: trace both directions. Every scenario ID in the spec (`R1.2`) has a test named as the scenario, and every new test traces to a scenario ID or to a plan row the user approved with `—`. A scenario without a test, or a test without a source, is scope creep or a gap: flag it.
 2. **Tests are honest**: they assert behaviour, not implementation, and external services are faked. Go through the test checklist below.
 3. **Project rules and ADRs**: layering (thin controllers, Actions return data, validation in Form Requests), naming, DTOs, enums, migrations, routes on the frontend. Quote the rule or ADR you rely on.
 4. **Correctness and safety**: authorization on every entry point, N+1 queries, transactions, race conditions, mass assignment, secrets or personal data in logs.

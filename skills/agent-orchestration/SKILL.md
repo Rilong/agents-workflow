@@ -59,7 +59,7 @@ Every feature and bug is an item in the project's backlog (see the `backlog` ski
 
 ## 1. Grill (you, with the user)
 
-Run the `grill` skill yourself: rounds of numbered questions with your recommended answers, until the user confirms a shared understanding. It ends with a spec file. Then set the item to `grilled`, link the spec, and offer the grill's out-of-scope points as new backlog items. Skip only when a spec for this feature already exists and the user says it is current, or the user asks to skip.
+Run the `grill` skill yourself: rounds of numbered questions with your recommended answers, until the user confirms a shared understanding. It ends with a spec file in the `writing-specs` format. Then set the item to `grilled`, link the spec, and offer the grill's out-of-scope points as new backlog items. Skip only when a spec for this feature already exists and the user says it is current, or the user asks to skip.
 
 ## 2. Plan (team)
 

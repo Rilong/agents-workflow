@@ -47,10 +47,5 @@ Map the feature as a **design tree**: every decision branches into the decisions
 The session is done when the frontier is empty: every branch visited, nothing silently assumed. Then:
 
 1. Summarise the shared understanding in a few lines and ask the user to confirm it. Don't move on without a yes.
-2. Write the spec where the `writing-plans` skill expects it (by default `docs/features/<YYYY-MM-DD>-<feature>/<feature>-spec.md`):
-   - **Goal**: 2–3 sentences.
-   - **Behaviour**: the scenarios agreed, one per bullet, phrased so each can become a test ("A user who … sees …").
-   - **Out of scope**.
-   - **Decisions**: each with its reason, and links to any ADR written.
-   - **Terms**: links to the glossary entries added, if any.
+2. Write the spec with the `writing-specs` skill: its format, location and rules for requirements and scenarios. Every scenario agreed in the rounds becomes one numbered GIVEN/WHEN/THEN scenario there.
 3. Hand the spec path to `ba` (step 2 of `agent-orchestration`).

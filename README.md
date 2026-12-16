@@ -30,6 +30,7 @@ The "May write" column is enforced by the `tdd-guard` hook ([`scripts/tdd-guard.
 | `agent-orchestration` | The pipeline the lead follows |
 | `grill` | Rounds of questions until you and Claude share one understanding; writes the spec, glossary terms and ADRs (adapted from Matt Pocock's skills, MIT) |
 | `tdd` | Red → green → refactor rules and what to test |
+| `writing-specs` | Spec format: requirements with SHALL, numbered GIVEN/WHEN/THEN scenarios whose names become the test names |
 | `writing-plans` | Plan format: steps as vertical slices, each opening with its tests |
 | `executing-plans` | Runs a plan part by part through the TDD cycle, ticking its checklist |
 | `architecture-designer` | Architecture decisions and ADRs |
