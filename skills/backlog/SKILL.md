@@ -21,29 +21,29 @@ Next ID: 8 · Current stage: 1
 Goal: I paste a chat screenshot and get three reply options.
 Exit: works on my iPhone; deployed.
 
-- **#3** feat: Screenshot → reply suggestions · `in progress` · [spec](features/2026-12-16-reply-suggestions/reply-suggestions-spec.md) · [plan](features/2026-12-16-reply-suggestions/reply-suggestions-plan.md) · branch `feat/3-reply-suggestions`
-- **#4** feat: Contacts list · `planned` · [plan](…)
-- **#5** bug: Streaming stops on Safari · `backlog`
+- **#3** feat(replies): suggestions from a screenshot · `in progress` · [spec](features/2026-12-16-reply-suggestions/reply-suggestions-spec.md) · [plan](features/2026-12-16-reply-suggestions/reply-suggestions-plan.md) · branch `feat/3-reply-suggestions`
+- **#4** feat(contacts): list · `planned` · [plan](…)
+- **#5** bug(streaming): stops on Safari · `backlog`
 
 ## Stage 2: Memory about contacts
 
 Goal: replies use what I told Wingman about this person.
 Exit: notes are used in suggestions and visible on the contact.
 
-- **#6** feat: Contact notes · `backlog`
+- **#6** feat(contacts): notes · `backlog`
 
 ## Inbox
 
-- **#7** feat: Dark mode · `backlog`
+- **#7** feat(appearance): dark mode · `backlog`
 
 ## Done
 
-- **#1** chore: Project setup · Stage 1 · PR #4
+- **#1** chore(setup): project skeleton · Stage 1 · PR #4
 ```
 
 - **Header**: `Next ID` is the next free number (take it, increment it, never reuse an ID). `Current stage` is the lowest stage that isn't closed.
 - **Stage section**: `## Stage <N>: <name>`, then **Goal** (what the user can do once the stage is closed), **Exit** (the checkable condition that closes it). Items below, most urgent first.
-- **Item line**: `**#<id>** <type>: <title> · \`<status>\` · <links>`. Type is `feat`, `bug` or `chore`. Title is what the user gets, in a few words; details belong in the spec. Links are added as they appear: spec, plan, branch, PR, relative to `docs/`. An item without a spec may carry one indented line of notes.
+- **Item line**: `**#<id>** <type>(<area>): <title> · \`<status>\` · <links>`. Type is `feat`, `bug` or `chore`. Area is the part of the product, in lowercase, like a commit scope. Title says in a few words the one thing this item adds or changes in the area, with or without a verb (`feat(conversations): relationship profile`, `chore(screenshot-import): delete temporary files`). Slices of one feature share the area, so they read together. Details belong in the spec. Links are added as they appear: spec, plan, branch, PR, relative to `docs/`. An item without a spec may carry one indented line of notes.
 - **Inbox**: items not yet assigned to a stage.
 - **Done**: finished items move here, newest on top, keeping their stage name and PR.
 - A **closed stage** keeps its heading with `✅` and the date, and its Goal/Exit lines, with no items left under it: `## Stage 1: Core replies ✅ 2027-01-20`.
@@ -53,13 +53,12 @@ Exit: notes are used in suggestions and visible on the contact.
 
 An item is ready for `/rh:start` when it passes every rule below. If one fails, split it before it starts.
 
-1. **Vertical slice.** It goes through every layer it needs (UI → backend → storage or AI) and ends with something the user can do. The title reads as "now I can …". Layer items ("mobile layout", "editor component", "modules") don't exist on their own.
-2. **One behaviour.** The title has no "and", comma or colon with a list. Each new variation (another rule, another data source, another mode) is its own item.
+1. **Vertical slice.** It goes through every layer it needs (UI → backend → storage or AI) and ends with something the user can do: its notes or acceptance criteria read as "now I can …". Layer items ("mobile layout", "editor component", "modules") don't exist on their own.
+2. **One behaviour.** The title names one feature: no "and" and no comma-separated list. Each new variation (another rule, another data source, another mode) is its own item.
 3. **Checked by hand in 2 minutes.** It has 1–3 acceptance criteria the user can check by hand.
 4. **Fits one agent session.** Rough limits: a plan of up to 5 behaviour steps, a PR the user reviews in one sitting (up to ~400 changed lines and ~15 files, generated code excluded). The project's `AGENTS.md` / `CLAUDE.md` may set its own limits; theirs win.
 5. **INVEST.** Independent (doable without an unfinished neighbour, apart from explicit dependencies), negotiable, valuable, estimable, small, testable.
-6. **First slice of a stage is a tracer bullet.** The thinnest end-to-end path; every later item enriches it.
-7. **Not smaller than its meaning.** Don't split below what the user can see work. Exception: a `chore` for infrastructure other items can't start without (CI, app skeleton).
+6. **Not smaller than its meaning.** Don't split below what the user can see work. Exception: a `chore` for infrastructure other items can't start without (CI, app skeleton).
 
 **Split flags**: "and" or a comma in the title; more than 3 acceptance criteria or several independent rules; the plan needs more than 5 behaviour steps; the item touches more than one module without need.
 
