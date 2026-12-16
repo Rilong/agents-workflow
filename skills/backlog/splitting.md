@@ -15,5 +15,3 @@ Patterns from SPIDR (Mike Cohn) and the Humanizing Work story-splitting guide. T
 | Spike | When it's unclear how to build it: a short, time-boxed investigation that ends with an answer, not a feature | Can OCR read this kind of image well enough? |
 
 A split is good when each slice is still something the user can see work, and the first slice alone would already be worth shipping.
-
-Sources: [Mountain Goat Software: SPIDR](https://www.mountaingoatsoftware.com/blog/story-splitting-how-to-split-user-stories-so-teams-can-finish), [Humanizing Work: the guide to splitting user stories](https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/).
