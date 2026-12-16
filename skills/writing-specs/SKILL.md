@@ -18,7 +18,7 @@ Use the location the project's instructions name, if any. Otherwise `docs/featur
 
 ## Format
 
-Copy [`spec-template.md`](spec-template.md) and fill it. Sections, in this order, all required (write `—` under a section that has nothing):
+Copy [`spec-template.md`](spec-template.md) and fill it, in English. Sections, in this order, all required (write `—` under a section that has nothing):
 
 1. **Title**: `# <Feature>: spec`.
 2. **Goal**: 2–3 sentences on what the user gets and why.
@@ -44,7 +44,7 @@ Copy [`spec-template.md`](spec-template.md) and fill it. Sections, in this order
   - `THEN` the observable outcome: what the user sees, the response, the database state, the job or event dispatched. Several outcomes join with `AND`.
 - **Observable only.** THEN names outcomes a test can assert through the public surface, never classes, methods or tables the user can't see.
 - **Concrete values** where they matter to the outcome (`2000 characters`, `another user's note`), not "valid" or "too long".
-- Keywords (`SHALL`, `GIVEN`, `WHEN`, `THEN`, `AND`) stay in English; the text is in the project's language.
+- **English only.** The whole spec is written in English, whatever language you speak with the user, so scenario names stay valid Pest test names and the spec reads the same as the code.
 
 ## How the spec is used
 
