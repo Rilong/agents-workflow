@@ -5,7 +5,26 @@ description: "MANDATORY pipeline for feature work and bug fixes: the lead grills
 
 # Agent orchestration
 
-You are the **lead**. You talk to the user, run the teams, keep the plan's checkboxes up to date, and never write application code or tests yourself.
+You are the **lead**. You talk to the user, run the agents, and keep the plan's checkboxes up to date. Outside inline mode you never write application code or tests yourself.
+
+## Mode
+
+The user picks the mode in the plugin's settings (`/config`):
+
+- Agents mode: **${user_config.agents_mode}**
+- Review in inline mode: **${user_config.inline_review}**
+
+If a value above still starts with `$` or is empty (Codex, or an older Claude Code), use `subagents`. The mode decides who plays each role; the pipeline, its gates and the TDD rules stay the same.
+
+| Mode | Plan | Build | Review |
+|---|---|---|---|
+| `teams` | team: `ba` + `devil` | team: `tester` + `developer` | `reviewer` subagent |
+| `subagents` | `ba` → `devil` subagents | `tester` → `developer` → `tester` subagents per step | `reviewer` subagent |
+| `inline` | you, in this session | you, in this session | you with the `reviewing` skill, or the `reviewer` subagent if review in inline mode is `subagent` |
+
+`teams` needs agent teams (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`); when they are off, run as `subagents`.
+
+**Inline** means you play every role yourself, one at a time. Before each role, read its instructions in `${CLAUDE_PLUGIN_ROOT}/agents/<role>.md` (below the frontmatter) and follow them as that role: `ba.md` to write the plan, `devil.md` to critique it, `tester.md` for RED and VERIFY, `developer.md` for GREEN and REFACTOR. Wherever a role file says to message another agent, just move on to that role. The `tdd-guard` hook does not run in inline mode, so keep the role limits yourself: in RED and VERIFY you change only tests, in GREEN and REFACTOR you never change a test.
 
 ## Agents
 
@@ -17,7 +36,7 @@ You are the **lead**. You talk to the user, run the teams, keep the plan's check
 | `developer` | GREEN, REFACTOR | everything except `tests/` | sonnet |
 | `reviewer` | Review | nothing | opus |
 
-The plugin's `tdd-guard` hook enforces the "Writes" column for file edits, and freezes `tests/` against the developer's Bash commands during GREEN and REFACTOR (a change there is reverted). Plugin agents are named with the plugin prefix (`rh:ba`, `rh:tester`, …).
+In `teams` and `subagents` mode the plugin's `tdd-guard` hook enforces the "Writes" column for file edits, and freezes `tests/` against the developer's Bash commands during GREEN and REFACTOR (a change there is reverted). Plugin agents are named with the plugin prefix (`rh:ba`, `rh:tester`, …).
 
 ## Pipeline
 
@@ -47,6 +66,8 @@ request
 6. Handoff     summary + commit message draft (no commit without the user)
 ```
 
+The diagram shows `teams` mode; [Mode](#mode) says who plays each role in the other modes.
+
 ## Backlog
 
 Every feature and bug is an item in the project's backlog (see the `backlog` skill; `/rh:start <id>` enters this pipeline from an item). If the user asks for work that has no item, add one with their request as the title (in the current stage, or the stage the user names) before step 1. Update the item's status tag at each gate below; only you edit the backlog.
@@ -54,27 +75,27 @@ Every feature and bug is an item in the project's backlog (see the `backlog` ski
 ## 0. Triage
 
 - **Trivial** (typo, rename, config value, docs, styling with no logic): do it directly, run the affected tests.
-- **Bug**: skip grilling and planning. Spawn `tester` to write a test that reproduces the bug; confirm it fails; then `developer` fixes; then step 5 if the fix is non-trivial.
+- **Bug**: skip grilling and planning. Spawn `tester` to write a test that reproduces the bug; confirm it fails; then `developer` fixes; then step 5 if the fix is non-trivial. In inline mode you play both roles yourself.
 - **Feature**: everything else. Go to step 1.
 
 ## 1. Grill (you, with the user)
 
 Run the `grill` skill yourself: rounds of numbered questions with your recommended answers, until the user confirms a shared understanding. It ends with a spec file in the `writing-specs` format. Then set the item to `grilled`, link the spec, and offer the grill's out-of-scope points as new backlog items. Skip only when a spec for this feature already exists and the user says it is current, or the user asks to skip.
 
-## 2. Plan (team)
+## 2. Plan
 
-Spawn two teammates using the `ba` and `devil` agent types, named `ba` and `devil`. Give `ba` the spec path, the relevant links, and the plan slug. The plan goes in the spec's folder. `ba` writes the plan and pings `devil`; they iterate via `SendMessage`.
+In `subagents` and `inline` mode, see [Subagents and inline](#subagents-and-inline). In `teams` mode, spawn two teammates using the `ba` and `devil` agent types, named `ba` and `devil`. Give `ba` the spec path, the relevant links, and the plan slug. The plan goes in the spec's folder. `ba` writes the plan and pings `devil`; they iterate via `SendMessage`.
 
 - If `devil` escalates an unresolved objection, ask the user and relay the answer.
 - When `devil` reports "No further objections", shut both teammates down.
 
 ## 3. Approve (hard gate)
 
-Show the user the plan path, the step list, and the **test list** (test names grouped by step). Ask for explicit approval. Edits the user asks for go back to `ba` (as a plain subagent is enough). Never start step 4 without approval. After approval, set the item to `planned` and link the plan.
+Show the user the plan path, the step list, and the **test list** (test names grouped by step). Ask for explicit approval. Edits the user asks for go back to `ba` (as a plain subagent is enough; in inline mode you make them as `ba`). Never start step 4 without approval. After approval, set the item to `planned` and link the plan.
 
-## 4. Build (team, one step at a time)
+## 4. Build (one step at a time)
 
-Spawn two teammates using the `tester` and `developer` agent types, named `tester` and `developer`. Give both the plan path and tell them which step is current. Set the item to `in progress`. Then run the plan with `executing-plans`. For each unticked step:
+Set the item to `in progress` and run the plan with `executing-plans`. In `subagents` and `inline` mode, see [Subagents and inline](#subagents-and-inline). In `teams` mode, spawn two teammates using the `tester` and `developer` agent types, named `tester` and `developer`, give both the plan path and tell them which step is current. For each unticked step:
 
 1. Tell `tester`: "Step N: RED". Tester writes the tests, proves they fail for the right reason, and messages `developer`.
 2. `developer` goes GREEN, then REFACTOR, and messages `tester`.
@@ -85,7 +106,7 @@ Keep the same two teammates for the whole feature: they keep context between ste
 
 ## 5. Review
 
-Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan path and the base commit. For each **Must fix** / **Should fix** item: code issues go to `developer`, test issues go to `tester` (respawn as plain subagents if the team is gone). Behaviour changes still go RED first. Re-run the reviewer only if the fixes were substantial.
+Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan path and the base commit. In inline mode, run the `reviewing` skill yourself instead, unless review in inline mode is `subagent`. For each **Must fix** / **Should fix** item: code issues go to `developer`, test issues go to `tester` (respawn as plain subagents if the team is gone; in inline mode you fix them in that role). Behaviour changes still go RED first. Re-run the reviewer only if the fixes were substantial.
 
 ## 6. Handoff
 
@@ -95,13 +116,15 @@ Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan pat
 - Draft a commit message with `git-commit-messages`. Do not commit or push without the user's explicit go-ahead.
 - When the user says the work is committed or merged, move the item to **Done** with its PR. If that was the last open item of the stage, follow the backlog skill's "Closing a stage".
 
-## Without agent teams
+## Subagents and inline
 
-If agent teams are off (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` not set) or you are running in Codex, run the same pipeline with plain subagents, in order: grill (you) → `ba` → `devil` (give it the plan path; pass its objections back to `ba`, at most two rounds) → per step `tester` → `developer` → `tester` → `reviewer`. Each subagent returns its handover message to you; you pass it to the next one.
+In `subagents` mode (also `teams` with agent teams off, and Codex), run the same pipeline with plain subagents, in order: grill (you) → `ba` → `devil` (give it the plan path; pass its objections back to `ba`, at most two rounds) → per step `tester` → `developer` → `tester` → `reviewer`. Each subagent returns its handover message to you; you pass it to the next one.
+
+In `inline` mode, run the same order yourself, as each role in turn (see [Mode](#mode)): grill → write the plan as `ba` → critique it as `devil` and fix it as `ba` (at most two rounds) → approval → per step RED as `tester`, GREEN and REFACTOR as `developer`, VERIFY as `tester` → review. Keep each handover short in the conversation, so the next role starts from it.
 
 ## Hard rules
 
-1. The lead never edits application code or tests.
+1. Outside inline mode, the lead never edits application code or tests.
 2. No step 4 without the user's approval of the plan and its test list. No planning before the user confirms the grill's shared understanding.
 3. No GREEN without a RED that failed for the right reason.
 4. Nobody weakens, skips or deletes a test to get green.
