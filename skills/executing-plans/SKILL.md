@@ -7,7 +7,7 @@ description: "Use when asked to execute, implement, or continue an implementatio
 
 The plan's **Steps** checklist is the unit of work: each numbered step is one **part**, and its `## <N>. <Step name>` section holds every file the part touches, in build order. The checkboxes are the progress record, so a run can stop and a later run resumes from them.
 
-You are the **lead**: you run the parts, tick the boxes and report. You don't write the step's tests or code yourself; `tester` and `developer` do (see `agent-orchestration` for spawning them as a team or as plain subagents, and `tdd` for the rules).
+You are the **lead**: you run the parts, tick the boxes and report. `tester` and `developer` below are roles. The agents mode in `agent-orchestration` decides who plays them: in `teams` and `subagents` mode they are agents and you don't write the step's tests or code yourself; in `inline` mode you play each role in turn, after reading its instructions in `${CLAUDE_PLUGIN_ROOT}/agents/tester.md` or `developer.md`. See `tdd` for the rules.
 
 ## Mode
 
@@ -37,6 +37,6 @@ When the plan is wrong (it contradicts the code, the spec, the project's rules o
 ## After the run
 
 - **Partly**: report what the part changed, the tests run and their result, and the next unticked step. Stop for review. The user commits or asks for the next part.
-- **Full**: after the last part, run the plan's **Verification** section, hand the diff to `reviewer`, then report per part as above. Ask the user to run the full suite.
+- **Full**: after the last part, run the plan's **Verification** section, review the diff (the `reviewer` subagent, or in inline mode as `agent-orchestration` step 5 says), then report per part as above. Ask the user to run the full suite.
 
 Commit only when the user asks.

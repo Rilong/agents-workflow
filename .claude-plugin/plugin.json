@@ -1,10 +1,40 @@
 {
   "name": "rh",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "description": "Roman's agent workflow: plan with ba + devil, build test-first with a tester + developer team, review against the project's ADRs.",
   "author": {
     "name": "Roman Hnatiuk"
   },
   "repository": "https://github.com/Rilong/agents-workflow",
-  "keywords": ["laravel", "inertia", "vue", "pest", "tdd", "agent-teams"]
+  "keywords": [
+    "laravel",
+    "inertia",
+    "vue",
+    "pest",
+    "tdd",
+    "agent-teams"
+  ],
+  "userConfig": {
+    "agents_mode": {
+      "type": "string",
+      "title": "Agents mode",
+      "description": "Who runs the pipeline roles. teams: agent teams (falls back to subagents when teams are off); subagents: plain subagents; inline: the main session plays every role.",
+      "options": [
+        "teams",
+        "subagents",
+        "inline"
+      ],
+      "default": "teams"
+    },
+    "inline_review": {
+      "type": "string",
+      "title": "Review in inline mode",
+      "description": "inline: the main session reviews with the reviewing skill; subagent: a reviewer subagent does. Used only when agents mode is inline.",
+      "options": [
+        "inline",
+        "subagent"
+      ],
+      "default": "inline"
+    }
+  }
 }

@@ -13,6 +13,19 @@ request ─► Grill (you + Claude, in rounds → spec) ─► Plan (team: ba + 
 Work is tracked in the project's `docs/BACKLOG.md`, grouped into **stages** (each with a Goal and an Exit) plus an Inbox; each item carries a status tag (`backlog` → `grilled` → `planned` → `in progress` → `review` → Done). `/rh:start 12` picks item #12 up where it stands.
 
 Bugs skip planning: `tester` writes a reproducing test first, then `developer` fixes it.
+
+### Agents mode
+
+Pick who plays the roles in `/config` (plugin settings, needs Claude Code 2.1.271 or later). The value is per user, for every project.
+
+| `agents_mode` | Plan, Build | Review |
+|---|---|---|
+| `teams` (default) | agent teams; plain subagents when teams are off | `reviewer` subagent |
+| `subagents` | plain subagents, one after another | `reviewer` subagent |
+| `inline` | the main session plays every role, reading each role's `agents/*.md` | the main session, or a `reviewer` subagent when `inline_review` is `subagent` (default `inline`) |
+
+In `inline` mode the `tdd-guard` hook does not run, and the agents' own models are not used.
+
 The full rules are in [`skills/agent-orchestration`](skills/agent-orchestration/SKILL.md) and [`skills/tdd`](skills/tdd/SKILL.md).
 
 | Agent | Model | Role | May write |
@@ -23,7 +36,7 @@ The full rules are in [`skills/agent-orchestration`](skills/agent-orchestration/
 | `developer` | sonnet | GREEN + REFACTOR | everything except `tests/` |
 | `reviewer` | opus | Read-only review against plan, ADRs, AGENTS.md | nothing |
 
-The "May write" column is enforced by the `tdd-guard` hook ([`scripts/tdd-guard.sh`](scripts/tdd-guard.sh), needs `jq`). It blocks file edits outside the role, and for `developer` it also freezes `tests/` against Bash: if a command changes anything there (`sed -i`, a redirect, `tee`, `cp`, `mv`, `rm`, `git checkout`), the hook restores `tests/` and tells the developer. It is a guardrail, not a sandbox.
+In `teams` and `subagents` mode, the "May write" column is enforced by the `tdd-guard` hook ([`scripts/tdd-guard.sh`](scripts/tdd-guard.sh), needs `jq`). It blocks file edits outside the role, and for `developer` it also freezes `tests/` against Bash: if a command changes anything there (`sed -i`, a redirect, `tee`, `cp`, `mv`, `rm`, `git checkout`), the hook restores `tests/` and tells the developer. It is a guardrail, not a sandbox.
 
 | Skill | Purpose |
 |---|---|
@@ -34,6 +47,8 @@ The "May write" column is enforced by the `tdd-guard` hook ([`scripts/tdd-guard.
 | `writing-plans` | Plan format: steps as vertical slices, each opening with its tests |
 | `executing-plans` | Runs a plan part by part through the TDD cycle, ticking its checklist |
 | `architecture-designer` | Architecture decisions and ADRs |
+| `reviewing` | The review checklist and report format, used by `reviewer` and by the lead in inline mode |
+| `review` | `/rh:review`: review the current branch in this session, for example a fresh one; run by you only |
 | `git-commit-messages` | Conventional Commits, never auto-commit |
 | `backlog` | Tracks features and bugs in `docs/BACKLOG.md`, grouped into stages; keeps items to one thin vertical slice and splits oversized ones; plans and closes stages with the user |
 | `start` | `/rh:start <id>`: branch for a backlog item and enter the pipeline at its phase |
@@ -60,10 +75,10 @@ Develop the plugin locally with `claude --plugin-dir /path/to/agents-workflow` a
 
 ## Install (Codex)
 
-Codex has no agent teams, SendMessage or plugin hooks, so it runs the same pipeline with plain subagents (see "Without agent teams" in the orchestration skill).
+Codex has no agent teams, SendMessage, plugin hooks or plugin settings, so it always runs the same pipeline in `subagents` mode (see "Subagents and inline" in the orchestration skill).
 
 ```
 scripts/install-codex.sh /path/to/project
 ```
 
-This copies `.codex/agents/*.toml` and the skills into the project. The `.toml` files are generated from `agents/*.md`: after editing an agent, run `python3 scripts/build-codex.py`.
+This copies `.codex/agents/*.toml` and the skills into the project, with the agents mode fixed to `subagents`. The `.toml` files are generated from `agents/*.md`: after editing an agent, run `python3 scripts/build-codex.py`.
