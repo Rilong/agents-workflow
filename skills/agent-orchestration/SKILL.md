@@ -14,7 +14,7 @@ The user picks the mode in the plugin's settings (`/config`):
 - Agents mode: **${user_config.agents_mode}**
 - Review in inline mode: **${user_config.inline_review}**
 
-If a value above still starts with `$` or is empty (Codex, or an older Claude Code), use `subagents`. The mode decides who plays each role; the pipeline, its gates and the TDD rules stay the same.
+If the agents mode above still starts with `$` or is empty (an older Claude Code), use the default, `teams`; review in inline mode then defaults to `inline`. The mode decides who plays each role; the pipeline, its gates and the TDD rules stay the same.
 
 | Mode | Plan | Build | Review |
 |---|---|---|---|
@@ -95,7 +95,9 @@ Show the user the plan path, the step list, and the **test list** (test names gr
 
 ## 4. Build (one step at a time)
 
-Set the item to `in progress` and run the plan with `executing-plans`. In `subagents` and `inline` mode, see [Subagents and inline](#subagents-and-inline). In `teams` mode, spawn two teammates using the `tester` and `developer` agent types, named `tester` and `developer`, give both the plan path and tell them which step is current. For each unticked step:
+Set the item to `in progress`. In `subagents` and `inline` mode, see [Subagents and inline](#subagents-and-inline).
+
+In `teams` mode, first create the team: spawn both teammates at once, before any RED, using the `tester` and `developer` agent types, named `tester` and `developer`, in the same team. Give both the plan path and tell them which step is current. Do not spawn `tester` or `developer` as separate plain subagents per phase, and do not relay between them: they message each other directly. Then run the plan with `executing-plans`. For each unticked step:
 
 1. Tell `tester`: "Step N: RED". Tester writes the tests, proves they fail for the right reason, and messages `developer`.
 2. `developer` goes GREEN, then REFACTOR, and messages `tester`.

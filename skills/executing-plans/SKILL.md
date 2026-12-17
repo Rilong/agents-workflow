@@ -7,7 +7,7 @@ description: "Use when asked to execute, implement, or continue an implementatio
 
 The plan's **Steps** checklist is the unit of work: each numbered step is one **part**, and its `## <N>. <Step name>` section holds every file the part touches, in build order. The checkboxes are the progress record, so a run can stop and a later run resumes from them.
 
-You are the **lead**: you run the parts, tick the boxes and report. `tester` and `developer` below are roles. The agents mode in `agent-orchestration` decides who plays them: in `teams` and `subagents` mode they are agents and you don't write the step's tests or code yourself; in `inline` mode you play each role in turn, after reading its instructions in `${CLAUDE_PLUGIN_ROOT}/agents/tester.md` or `developer.md`. See `tdd` for the rules.
+You are the **lead**: you run the parts, tick the boxes and report. `tester` and `developer` below are roles. The agents mode in `agent-orchestration` decides who plays them: in `teams` mode they are the two teammates of one team, spawned once at the start of Build, who message each other directly; in `subagents` mode they are plain subagents you call in turn; in both you don't write the step's tests or code yourself; in `inline` mode you play each role in turn, after reading its instructions in `${CLAUDE_PLUGIN_ROOT}/agents/tester.md` or `developer.md`. See `tdd` for the rules.
 
 ## Mode
 
