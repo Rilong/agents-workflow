@@ -5,7 +5,7 @@ A Claude Code plugin (`rh`) for building Laravel + Inertia + Vue features with s
 ## The workflow
 
 ```
-request ─► Grill (you + Claude, in rounds → spec) ─► Plan (team: ba + devil) ─► you approve plan + test list
+request ─► Grill (you + Claude, in rounds → spec) ─► you approve the spec ─► Plan (team: ba + devil) ─► you approve plan + test list
         ─► Build, per step (team: tester + developer): RED → GREEN → REFACTOR → VERIFY
         ─► Review (reviewer) ─► Handoff (commit message draft, no auto-commit)
 ```

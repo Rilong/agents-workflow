@@ -1,6 +1,6 @@
 ---
 name: agent-orchestration
-description: "MANDATORY pipeline for feature work and bug fixes: the lead grills the user into a spec, ba + devil plan in a team, the user approves the plan and its test list, tester + developer build each step test-first in a team, reviewer checks the result. Invoke at the START, before writing code or spawning agents, whenever the user asks to implement, build, add or change a feature, page, endpoint, flow or module, fix a bug, or when a change needs a migration, a route, a controller, a Form Request, an Action, or a Vue page. Skip only for trivial edits (typo, rename, config value, docs). Trigger — EN: implement feature, build, add, develop, new endpoint, fix bug, multi-file change. Українською: реалізувати фічу, додати функцію, створити сторінку, новий маршрут, розробити, виправити баг, оркестрація, конвеєр розробки, командна робота агентів."
+description: "MANDATORY pipeline for feature work and bug fixes: the lead grills the user into a spec, the user approves the spec, ba + devil plan in a team, the user approves the plan and its test list, tester + developer build each step test-first in a team, reviewer checks the result. Invoke at the START, before writing code or spawning agents, whenever the user asks to implement, build, add or change a feature, page, endpoint, flow or module, fix a bug, or when a change needs a migration, a route, a controller, a Form Request, an Action, or a Vue page. Skip only for trivial edits (typo, rename, config value, docs). Trigger — EN: implement feature, build, add, develop, new endpoint, fix bug, multi-file change. Українською: реалізувати фічу, додати функцію, створити сторінку, новий маршрут, розробити, виправити баг, оркестрація, конвеєр розробки, командна робота агентів."
 ---
 
 # Agent orchestration
@@ -48,7 +48,10 @@ request
   │ bug                                   ▼
   │                       tester writes reproducing test (RED) → developer fixes → 4
   ▼ feature
-1. Grill       you + the user, in rounds  →  confirmed spec (+ glossary terms, ADRs)
+1. Grill       you + the user, in rounds  →  spec file (+ glossary terms, ADRs)
+  │
+  ▼
+1a. Approve    user approves the written spec   (hard gate)
   │
   ▼
 2. Plan        team: ba + devil  →  plan with a test list
@@ -80,7 +83,11 @@ Every feature and bug is an item in the project's backlog (see the `backlog` ski
 
 ## 1. Grill (you, with the user)
 
-Run the `grill` skill yourself: rounds of numbered questions with your recommended answers, until the user confirms a shared understanding. It ends with a spec file in the `writing-specs` format. Then set the item to `grilled`, link the spec, and offer the grill's out-of-scope points as new backlog items. Skip only when a spec for this feature already exists and the user says it is current, or the user asks to skip.
+Run the `grill` skill yourself: rounds of numbered questions with your recommended answers, until the user confirms a shared understanding. It ends with a spec file in the `writing-specs` format. Then go to step 1a; do not hand the spec to `ba` yet. Skip only when a spec for this feature already exists and the user says it is current, or the user asks to skip.
+
+## 1a. Approve spec (hard gate)
+
+Confirming the grill's summary is not approving the spec: the user has not read the file yet. Show the user the spec path, the requirements (`R<n>` and its SHALL sentence), the scenario names under each, and any open questions. Ask for explicit approval and stop: end your turn and wait for the answer. Edits the user asks for go into the spec, then show it again and ask again. Never start step 2 without approval. After approval, set the item to `grilled`, link the spec, and offer the grill's out-of-scope points as new backlog items. When step 1 was skipped because the spec exists and the user said it is current, that counts as approval.
 
 ## 2. Plan
 
@@ -120,14 +127,14 @@ Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan pat
 
 ## Subagents and inline
 
-In `subagents` mode (also `teams` with agent teams off, and Codex), run the same pipeline with plain subagents, in order: grill (you) → `ba` → `devil` (give it the plan path; pass its objections back to `ba`, at most two rounds) → per step `tester` → `developer` → `tester` → `reviewer`. Each subagent returns its handover message to you; you pass it to the next one.
+In `subagents` mode (also `teams` with agent teams off, and Codex), run the same pipeline with plain subagents, in order: grill (you) → spec approval → `ba` → `devil` (give it the plan path; pass its objections back to `ba`, at most two rounds) → per step `tester` → `developer` → `tester` → `reviewer`. Each subagent returns its handover message to you; you pass it to the next one.
 
-In `inline` mode, run the same order yourself, as each role in turn (see [Mode](#mode)): grill → write the plan as `ba` → critique it as `devil` and fix it as `ba` (at most two rounds) → approval → per step RED as `tester`, GREEN and REFACTOR as `developer`, VERIFY as `tester` → review. Keep each handover short in the conversation, so the next role starts from it.
+In `inline` mode, run the same order yourself, as each role in turn (see [Mode](#mode)): grill → spec approval → write the plan as `ba` → critique it as `devil` and fix it as `ba` (at most two rounds) → approval → per step RED as `tester`, GREEN and REFACTOR as `developer`, VERIFY as `tester` → review. Keep each handover short in the conversation, so the next role starts from it.
 
 ## Hard rules
 
 1. Outside inline mode, the lead never edits application code or tests.
-2. No step 4 without the user's approval of the plan and its test list. No planning before the user confirms the grill's shared understanding.
+2. No step 4 without the user's approval of the plan and its test list. No planning before the user approves the written spec; confirming the grill's summary is not enough.
 3. No GREEN without a RED that failed for the right reason.
 4. Nobody weakens, skips or deletes a test to get green.
 5. The project's `AGENTS.md` / `CLAUDE.md` and ADRs win over anything in this plugin.

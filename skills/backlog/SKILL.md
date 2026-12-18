@@ -69,7 +69,7 @@ An item is ready for `/rh:start` when it passes every rule below. If one fails, 
 | Status | Set when | 
 |---|---|
 | `backlog` | The item is added (with the user's yes) |
-| `grilled` | The user confirmed the grill's shared understanding and the spec exists |
+| `grilled` | The user approved the written spec |
 | `planned` | The user approved the plan and its test list |
 | `in progress` | The first TDD step starts |
 | `review` | All steps are green and `reviewer` is running or its fixes are in progress |
