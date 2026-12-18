@@ -54,4 +54,8 @@ Copy [`skeleton.md`](skeleton.md) and fill it, in English. Sections, in this ord
 
 ## Done
 
-The spec is done when every requirement has a SHALL sentence and at least two scenarios, every scenario has GIVEN, WHEN and THEN, every scenario name reads as a test name, and Open questions is empty or fully answered.
+The spec is done when every requirement has a SHALL sentence and at least two scenarios, every scenario has GIVEN, WHEN and THEN, every scenario name reads as a test name, Open questions is empty or fully answered, and the user has approved the written file.
+
+## Approval
+
+After writing or reformatting the spec, stop. Show the user its path, the requirements with their scenario names, and any open questions, ask for explicit approval, and end your turn. Do not hand the spec to `ba` or start a plan until the user says yes, even if the skill that called you says to hand it on: the user agreed to a summary, not to this file. Edits go into the spec and come back for approval again.
