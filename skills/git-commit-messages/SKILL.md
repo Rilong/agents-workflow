@@ -91,6 +91,7 @@ feat(installments): consolidate webhook into checkout.webhook route
 1. **Never commit automatically.** Only commit when the user explicitly asks. Draft the message and wait.
 2. Before committing, show `git status` / `git diff` so the user can review.
 3. Never `git push` or run destructive git commands without explicit approval.
+   In an `agent-orchestration` run with Auto PR on, the setting is the user's approval for rules 1–3 on the item's branch. It never covers destructive commands.
 4. One subject line only (the sole exception is a `BREAKING CHANGE:` footer).
 5. **Never** add a `Co-Authored-By` trailer.
 6. **Never** mention AI tools (Claude, Codex, Copilot, etc.) anywhere in the message.
@@ -102,4 +103,4 @@ feat(installments): consolidate webhook into checkout.webhook route
 2. Choose the `type` from the primary intent and the `scope` from the affected component/domain.
 3. Flag a breaking change with `!` if applicable.
 4. Write the one-line message.
-5. If the user asked to commit, run `git commit -m "<message>"`. Otherwise present the message for approval.
+5. If the user asked to commit (or Auto PR covers it), run `git commit -m "<message>"`. Otherwise present the message for approval.
