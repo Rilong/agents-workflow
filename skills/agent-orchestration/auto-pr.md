@@ -1,22 +1,15 @@
----
-name: auto
-description: "Take one backlog item to an open pull request: the user approves the spec and the plan, the agent does the rest, including commits, push and the PR. Only the user starts it, as /rh:auto <id>."
-argument-hint: "<backlog id, e.g. 12>"
-disable-model-invocation: true
----
+# Auto PR
 
-# Auto run to a pull request
+Rules for a pipeline run when the plugin setting **Auto PR** is `on`: the user approves the spec and the plan, and you do the rest, up to an open pull request.
 
-Take backlog item **#$ARGUMENTS** to an open pull request.
+By turning the setting on, the user gave their explicit go-ahead to commit on the item's branch, push that branch and open one pull request per backlog item. It covers only features and bugs that go through this pipeline as a backlog item. Trivial edits and anything outside the pipeline follow the normal rules: no commit or push without asking. If the user says not to commit, push or open a pull request, their word wins over the setting.
 
-The user running this command is their explicit go-ahead to commit on the item's branch, push that branch and open one pull request, for this item only. If the user did not run it by name, stop: the normal rules apply (no commit, no push).
-
-This is the `agent-orchestration` pipeline with the changes below. Everything not listed here stays the same: the agents mode, the roles, the TDD rules and both approval gates. The run stays on while the user answers questions and gates, and ends when the pull request is open or the user stops it.
+Everything not listed here stays as in [SKILL.md](SKILL.md): the agents mode, the roles, the TDD rules and both approval gates. The run stays on while the user answers questions and gates, and ends when the pull request is open or the user stops it.
 
 ## Start
 
 1. Run `git status`. If there are uncommitted changes that are not this item's own unfinished work, stop and ask what to do with them. Never commit, stash or discard them yourself.
-2. Follow the steps in [start](../start/SKILL.md) with this item's ID: its questions to the user, the branch, and the pipeline phase for the item's status.
+2. Work on the item's own branch. `/rh:start` creates it; if the work started from a plain request, create it the same way (`<type>/<id>-<kebab-title>` from the up-to-date default branch) and add it to the item's line.
 
 ## Gates
 
@@ -44,7 +37,7 @@ Only the lead commits, with messages in the `git-commit-messages` format. Its ru
 
 ## Build and review
 
-- Run the plan in **Full** mode; don't ask Full or Partly.
+- Run the plan in **Full** mode; don't ask Full or Partly. If the user asked for one part only, commit that part and stop there, without a pull request.
 - After the last step, run the plan's Verification section, including the full test suite and the project's own checks. You run them instead of asking the user, unless the project's rules reserve them for the user; then say so in the pull request.
 - Always run step 5, Review, also for a bug. Fix every **Must fix** and **Should fix** item. If the fixes changed code or tests, run the full suite again before you push.
 
@@ -75,7 +68,7 @@ Stop, say what happened with a proposed way out, and wait for the user when:
 - a **Must fix** item is left after two review rounds
 - a push is rejected
 
-Leave the commits made so far on the branch and don't open the pull request. Once the user answers, continue from the same place. In a new session, `/rh:auto <id>` resumes from the item's status and the first unticked step.
+Leave the commits made so far on the branch and don't open the pull request. Once the user answers, continue from the same place. In a new session, `/rh:start <id>` resumes from the item's status and the first unticked step.
 
 ## Never
 

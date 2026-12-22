@@ -35,6 +35,16 @@
         "subagent"
       ],
       "default": "inline"
+    },
+    "auto_pr": {
+      "type": "string",
+      "title": "Auto PR",
+      "description": "on: after you approve the spec and the plan, the agent commits each verified step, pushes the branch and opens a pull request, in every project; it never merges. off: no commit or push without your go-ahead.",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off"
     }
   }
 }

@@ -13,8 +13,9 @@ The user picks the mode in the plugin's settings (`/config`):
 
 - Agents mode: **${user_config.agents_mode}**
 - Review in inline mode: **${user_config.inline_review}**
+- Auto PR: **${user_config.auto_pr}**
 
-If the agents mode above still starts with `$` or is empty (an older Claude Code), use the default, `teams`; review in inline mode then defaults to `inline`. The mode decides who plays each role; the pipeline, its gates and the TDD rules stay the same.
+If the agents mode above still starts with `$` or is empty (an older Claude Code), use the default, `teams`; review in inline mode then defaults to `inline`, and Auto PR to `off`. The mode decides who plays each role; the pipeline, its gates and the TDD rules stay the same.
 
 | Mode | Plan | Build | Review |
 |---|---|---|---|
@@ -23,6 +24,8 @@ If the agents mode above still starts with `$` or is empty (an older Claude Code
 | `inline` | you, in this session | you, in this session | you with the `reviewing` skill, or the `reviewer` subagent if review in inline mode is `subagent` |
 
 `teams` needs agent teams (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`); when they are off, run as `subagents`.
+
+When **Auto PR** is `on`, read [auto-pr.md](auto-pr.md) before you start and follow it for the whole run: you commit each verified step yourself and finish with an open pull request. Both approval gates stay. With any other value, never commit or push without the user's go-ahead.
 
 **Inline** means you play every role yourself, one at a time. Before each role, read its instructions in `${CLAUDE_PLUGIN_ROOT}/agents/<role>.md` (below the frontmatter) and follow them as that role: `ba.md` to write the plan, `devil.md` to critique it, `tester.md` for RED and VERIFY, `developer.md` for GREEN and REFACTOR. Wherever a role file says to message another agent, just move on to that role. The `tdd-guard` hook does not run in inline mode, so keep the role limits yourself: in RED and VERIFY you change only tests, in GREEN and REFACTOR you never change a test.
 
@@ -66,14 +69,14 @@ request
 5. Review      reviewer (subagent) → fixes go back to the team
   │
   ▼
-6. Handoff     summary + commit message draft (no commit without the user; /rh:auto opens a PR)
+6. Handoff     summary + commit message draft (no commit without the user), or an open PR with Auto PR on
 ```
 
 The diagram shows `teams` mode; [Mode](#mode) says who plays each role in the other modes.
 
 ## Backlog
 
-Every feature and bug is an item in the project's backlog (see the `backlog` skill; `/rh:start <id>` enters this pipeline from an item; `/rh:auto <id>` does too, and takes it to an open pull request). If the user asks for work that has no item, add one with their request as the title (in the current stage, or the stage the user names) before step 1. Update the item's status tag at each gate below; only you edit the backlog.
+Every feature and bug is an item in the project's backlog (see the `backlog` skill; `/rh:start <id>` enters this pipeline from an item). If the user asks for work that has no item, add one with their request as the title (in the current stage, or the stage the user names) before step 1. Update the item's status tag at each gate below; only you edit the backlog.
 
 ## 0. Triage
 
@@ -119,7 +122,7 @@ Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan pat
 
 ## 6. Handoff
 
-In a run the user started with `/rh:auto`, follow the `auto` skill's commit and pull request rules instead of this step.
+With Auto PR on, follow [auto-pr.md](auto-pr.md) instead of the list below.
 
 - Summarise what changed (behaviours, not lines), the test count, and the check result.
 - List follow-ups and anything out of scope.
@@ -140,4 +143,4 @@ In `inline` mode, run the same order yourself, as each role in turn (see [Mode](
 3. No GREEN without a RED that failed for the right reason.
 4. Nobody weakens, skips or deletes a test to get green.
 5. The project's `AGENTS.md` / `CLAUDE.md` and ADRs win over anything in this plugin.
-6. Never commit or push without the user's explicit go-ahead. `/rh:auto <id>`, run by the user, is that go-ahead for its item's branch and pull request; never start an auto run yourself.
+6. Never commit or push without the user's explicit go-ahead. Auto PR set to `on` is that go-ahead, within the limits of [auto-pr.md](auto-pr.md).

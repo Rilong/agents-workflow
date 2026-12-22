@@ -16,10 +16,11 @@ for skill in "$here"/skills/*/; do
   cp -R "$skill" "$target/.agents/skills/$name"
 done
 
-# Codex has no plugin settings: fix the agents mode to plain subagents.
+# Codex has no plugin settings: fix the agents mode to plain subagents, Auto PR off.
 find "$target/.agents/skills" -name '*.md' -exec sed -i.bak \
   -e 's/\${user_config\.agents_mode}/subagents/g' \
-  -e 's/\${user_config\.inline_review}/subagent/g' {} \;
+  -e 's/\${user_config\.inline_review}/subagent/g' \
+  -e 's/\${user_config\.auto_pr}/off/g' {} \;
 find "$target/.agents/skills" -name '*.md.bak' -delete
 
 if [ ! -f "$target/.codex/config.toml" ]; then
