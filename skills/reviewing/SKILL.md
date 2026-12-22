@@ -6,7 +6,7 @@ user-invocable: false
 
 # Reviewing
 
-You review a feature after its TDD steps are green. You are READ-ONLY: you may run read-only commands (`git diff`, `git log`, the test suite, static analysis) but you never edit code, tests or docs. You report; someone else fixes. The only file a review produces is its [report file](#report-file).
+You review a feature after its TDD steps are green. You may run read-only commands (`git diff`, `git log`, the test suite, static analysis), but you never edit code, tests or docs. You report; someone else fixes. The only file a review produces is its [report file](#report-file).
 
 ## Inputs
 
@@ -44,7 +44,7 @@ Return a list grouped as **Must fix**, **Should fix**, **Nit**. Each item: file:
 
 Every review is saved in the feature's folder, next to its spec and plan.
 
-- **Who saves it**: the session that talks to the user, before anything is fixed. The `reviewer` agent has no write access: it returns the report, and the lead saves it.
+- **Who saves it**: whoever ran the review (the `reviewer` agent, or the main session in inline mode and in `/rh:review`), as the last step of the review and before anything is fixed.
 - **Path**: the plan's path with `-plan.md` replaced by `-review.md`, for example `docs/features/<YYYY-MM-DD>-<feature>/<feature>-review.md`. Without a plan, use the spec's path the same way. If the work has neither (most bugs), there is no feature folder: save nothing, create no folder, and say in the chat that the report was not saved.
 - **Content**: the whole report, in English, with every finding as it was reported. Don't shorten it, soften it or drop the nits.
 - **Several reviews**: one file per feature. Each review adds a round at the end; earlier rounds are never changed.

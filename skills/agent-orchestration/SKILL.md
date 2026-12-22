@@ -37,7 +37,7 @@ When **Auto PR** is `on`, read [auto-pr.md](auto-pr.md) before you start and fol
 | `devil` | Plan | nothing | opus |
 | `tester` | RED, VERIFY | `tests/` only | sonnet |
 | `developer` | GREEN, REFACTOR | everything except `tests/` | sonnet |
-| `reviewer` | Review | nothing | opus |
+| `reviewer` | Review | the review file (`*-review.md`) only | opus |
 
 In `teams` and `subagents` mode the plugin's `tdd-guard` hook enforces the "Writes" column for file edits, and freezes `tests/` against the developer's Bash commands during GREEN and REFACTOR (a change there is reverted). Plugin agents are named with the plugin prefix (`rh:ba`, `rh:tester`, …).
 
@@ -118,7 +118,7 @@ Keep the same two teammates for the whole feature: they keep context between ste
 
 ## 5. Review
 
-Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan path and the base commit. In inline mode, run the `reviewing` skill yourself instead, unless review in inline mode is `subagent`. Save the report to the feature's `<feature>-review.md` before any fix, as the `reviewing` skill's Report file section says; `reviewer` cannot write it, so you do. For each **Must fix** / **Should fix** item: code issues go to `developer`, test issues go to `tester` (respawn as plain subagents if the team is gone; in inline mode you fix them in that role). Behaviour changes still go RED first. Re-run the reviewer only if the fixes were substantial; its report is the next round in the same file.
+Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan path and the base commit. In inline mode, run the `reviewing` skill yourself instead, unless review in inline mode is `subagent`. Whoever reviews saves the report to the feature's `<feature>-review.md`, as the `reviewing` skill's Report file section says. Check that the file has this round before any fix; if `reviewer` could not write it, save its report yourself. For each **Must fix** / **Should fix** item: code issues go to `developer`, test issues go to `tester` (respawn as plain subagents if the team is gone; in inline mode you fix them in that role). Behaviour changes still go RED first. Re-run the reviewer only if the fixes were substantial; its report is the next round in the same file.
 
 ## 6. Handoff
 

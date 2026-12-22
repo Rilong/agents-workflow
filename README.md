@@ -38,7 +38,7 @@ The full rules are in [`skills/agent-orchestration`](skills/agent-orchestration/
 | `devil` | opus | Read-only critic of the plan and its tests | nothing |
 | `tester` | sonnet | RED: failing Pest tests; VERIFY after green | `tests/` only |
 | `developer` | sonnet | GREEN + REFACTOR | everything except `tests/` |
-| `reviewer` | opus | Read-only review against plan, ADRs, AGENTS.md | nothing |
+| `reviewer` | opus | Review against plan, ADRs, AGENTS.md; saves the report | the review file (`*-review.md`) only |
 
 In `teams` and `subagents` mode, the "May write" column is enforced by the `tdd-guard` hook ([`scripts/tdd-guard.sh`](scripts/tdd-guard.sh), needs `jq`). It blocks file edits outside the role, and for `developer` it also freezes `tests/` against Bash: if a command changes anything there (`sed -i`, a redirect, `tee`, `cp`, `mv`, `rm`, `git checkout`), the hook restores `tests/` and tells the developer. It is a guardrail, not a sandbox.
 

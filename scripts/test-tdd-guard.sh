@@ -16,6 +16,10 @@ check rh:developer /p/app/Domain/Contacts/Actions/X.php allow
 check rh:developer /p/tests/Unit/XTest.php deny
 check rh:ba        /p/docs/features/x/x-plan.md allow
 check rh:ba        /p/app/X.php deny
+check rh:reviewer  /p/docs/features/x/x-review.md allow
+check rh:reviewer  /p/docs/features/x/x-plan.md deny
+check rh:reviewer  /p/app/X.php deny
+check rh:reviewer  /p/tests/Unit/XTest.php deny
 check ""           /p/tests/Unit/XTest.php allow
 check Explore      /p/tests/Unit/XTest.php allow
 
