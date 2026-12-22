@@ -16,7 +16,7 @@ You are the **lead**: you run the parts, tick the boxes and report. `tester` and
 
 In Full mode, when `TaskCreate` is available, create one task per unticked step at the start; set each to in progress when its part starts and completed when its box is ticked. The checkboxes stay the progress record, since tasks do not outlive the session.
 
-When the user's request does not say which, ask with `AskUserQuestion` (Partly first, as the recommended option). In Partly mode, the part is the first unticked step unless the user names a step number.
+In a run the user started with `/rh:auto`, the mode is Full. Otherwise, when the user's request does not say which, ask with `AskUserQuestion` (Partly first, as the recommended option). In Partly mode, the part is the first unticked step unless the user names a step number.
 
 ## Running one part
 
@@ -39,4 +39,4 @@ When the plan is wrong (it contradicts the code, the spec, the project's rules o
 - **Partly**: report what the part changed, the tests run and their result, and the next unticked step. Stop for review. The user commits or asks for the next part.
 - **Full**: after the last part, run the plan's **Verification** section, review the diff (the `reviewer` subagent, or in inline mode as `agent-orchestration` step 5 says), then report per part as above. Ask the user to run the full suite.
 
-Commit only when the user asks.
+Commit only when the user asks. In a run the user started with `/rh:auto`, the lead commits after each ticked part and runs the full suite, as the `auto` skill says.

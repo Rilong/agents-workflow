@@ -66,14 +66,14 @@ request
 5. Review      reviewer (subagent) → fixes go back to the team
   │
   ▼
-6. Handoff     summary + commit message draft (no commit without the user)
+6. Handoff     summary + commit message draft (no commit without the user; /rh:auto opens a PR)
 ```
 
 The diagram shows `teams` mode; [Mode](#mode) says who plays each role in the other modes.
 
 ## Backlog
 
-Every feature and bug is an item in the project's backlog (see the `backlog` skill; `/rh:start <id>` enters this pipeline from an item). If the user asks for work that has no item, add one with their request as the title (in the current stage, or the stage the user names) before step 1. Update the item's status tag at each gate below; only you edit the backlog.
+Every feature and bug is an item in the project's backlog (see the `backlog` skill; `/rh:start <id>` enters this pipeline from an item; `/rh:auto <id>` does too, and takes it to an open pull request). If the user asks for work that has no item, add one with their request as the title (in the current stage, or the stage the user names) before step 1. Update the item's status tag at each gate below; only you edit the backlog.
 
 ## 0. Triage
 
@@ -119,6 +119,8 @@ Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan pat
 
 ## 6. Handoff
 
+In a run the user started with `/rh:auto`, follow the `auto` skill's commit and pull request rules instead of this step.
+
 - Summarise what changed (behaviours, not lines), the test count, and the check result.
 - List follow-ups and anything out of scope.
 - Offer follow-ups as new backlog items; add only those the user approves.
@@ -138,4 +140,4 @@ In `inline` mode, run the same order yourself, as each role in turn (see [Mode](
 3. No GREEN without a RED that failed for the right reason.
 4. Nobody weakens, skips or deletes a test to get green.
 5. The project's `AGENTS.md` / `CLAUDE.md` and ADRs win over anything in this plugin.
-6. Never commit or push without the user's explicit go-ahead.
+6. Never commit or push without the user's explicit go-ahead. `/rh:auto <id>`, run by the user, is that go-ahead for its item's branch and pull request; never start an auto run yourself.

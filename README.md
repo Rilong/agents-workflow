@@ -7,10 +7,12 @@ A Claude Code plugin (`rh`) for building Laravel + Inertia + Vue features with s
 ```
 request ─► Grill (you + Claude, in rounds → spec) ─► you approve the spec ─► Plan (team: ba + devil) ─► you approve plan + test list
         ─► Build, per step (team: tester + developer): RED → GREEN → REFACTOR → VERIFY
-        ─► Review (reviewer) ─► Handoff (commit message draft, no auto-commit)
+        ─► Review (reviewer) ─► Handoff (commit message draft; with /rh:auto, an open PR)
 ```
 
 Work is tracked in the project's `docs/BACKLOG.md`, grouped into **stages** (each with a Goal and an Exit) plus an Inbox; each item carries a status tag (`backlog` → `grilled` → `planned` → `in progress` → `review` → Done). `/rh:start 12` picks item #12 up where it stands.
+
+`/rh:auto 12` does the same and goes all the way to an open pull request. You still approve the spec and the plan; after that the agent commits each verified step, runs the full suite and the review, pushes the branch and opens the PR. It stops and asks when the plan turns out wrong or a step stays red, and it never merges. For fewer permission prompts, run it in Claude Code's auto permission mode.
 
 Bugs skip planning: `tester` writes a reproducing test first, then `developer` fixes it.
 
@@ -49,9 +51,10 @@ In `teams` and `subagents` mode, the "May write" column is enforced by the `tdd-
 | `architecture-designer` | Architecture decisions and ADRs |
 | `reviewing` | The review checklist and report format, used by `reviewer` and by the lead in inline mode |
 | `review` | `/rh:review`: review the current branch in this session, for example a fresh one; run by you only |
-| `git-commit-messages` | Conventional Commits, never auto-commit |
+| `git-commit-messages` | Conventional Commits, no commit without your go-ahead |
 | `backlog` | Tracks features and bugs in `docs/BACKLOG.md`, grouped into stages; keeps items to one thin vertical slice and splits oversized ones; plans and closes stages with the user |
 | `start` | `/rh:start <id>`: branch for a backlog item and enter the pipeline at its phase |
+| `auto` | `/rh:auto <id>`: the same, with commits, push and an open PR after you approve the spec and the plan; run by you only |
 
 ## What lives where
 
