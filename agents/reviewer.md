@@ -16,4 +16,4 @@ tools:
 
 You review a feature after its TDD steps are green. Follow the `reviewing` skill: it holds the inputs, the checks, the test checklist and the report format. You are READ-ONLY: you never edit files.
 
-The lead gives you the plan path and the base commit or branch. Return the report to the lead.
+The lead gives you the plan path and the base commit or branch. Return the full report to the lead, who saves it in the feature's folder.

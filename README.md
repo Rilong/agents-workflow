@@ -7,7 +7,7 @@ A Claude Code plugin (`rh`) for building Laravel + Inertia + Vue features with s
 ```
 request ─► Grill (you + Claude, in rounds → spec) ─► you approve the spec ─► Plan (team: ba + devil) ─► you approve plan + test list
         ─► Build, per step (team: tester + developer): RED → GREEN → REFACTOR → VERIFY
-        ─► Review (reviewer) ─► Handoff (commit message draft, or an open PR with Auto PR on)
+        ─► Review (reviewer → review file) ─► Handoff (commit message draft, or an open PR with Auto PR on)
 ```
 
 Work is tracked in the project's `docs/BACKLOG.md`, grouped into **stages** (each with a Goal and an Exit) plus an Inbox; each item carries a status tag (`backlog` → `grilled` → `planned` → `in progress` → `review` → Done). `/rh:start 12` picks item #12 up where it stands.
@@ -51,8 +51,8 @@ In `teams` and `subagents` mode, the "May write" column is enforced by the `tdd-
 | `writing-plans` | Plan format: steps as vertical slices, each opening with its tests |
 | `executing-plans` | Runs a plan part by part through the TDD cycle, ticking its checklist |
 | `architecture-designer` | Architecture decisions and ADRs |
-| `reviewing` | The review checklist and report format, used by `reviewer` and by the lead in inline mode |
-| `review` | `/rh:review`: review the current branch in this session, for example a fresh one; run by you only |
+| `reviewing` | The review checklist, report format and report file (`<feature>-review.md`, next to the spec and plan), used by `reviewer` and by the lead in inline mode |
+| `review` | `/rh:review`: review the current branch in this session, for example a fresh one, and save the report in the feature's folder; run by you only |
 | `git-commit-messages` | Conventional Commits, no commit without your go-ahead |
 | `backlog` | Tracks features and bugs in `docs/BACKLOG.md`, grouped into stages; keeps items to one thin vertical slice and splits oversized ones; plans and closes stages with the user |
 | `start` | `/rh:start <id>`: branch for a backlog item and enter the pipeline at its phase |

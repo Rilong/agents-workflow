@@ -66,7 +66,7 @@ request
 4. Build       team: tester + developer, per step: RED → GREEN → REFACTOR → VERIFY
   │
   ▼
-5. Review      reviewer (subagent) → fixes go back to the team
+5. Review      reviewer (subagent) → review file → fixes go back to the team
   │
   ▼
 6. Handoff     summary + commit message draft (no commit without the user), or an open PR with Auto PR on
@@ -118,13 +118,13 @@ Keep the same two teammates for the whole feature: they keep context between ste
 
 ## 5. Review
 
-Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan path and the base commit. In inline mode, run the `reviewing` skill yourself instead, unless review in inline mode is `subagent`. For each **Must fix** / **Should fix** item: code issues go to `developer`, test issues go to `tester` (respawn as plain subagents if the team is gone; in inline mode you fix them in that role). Behaviour changes still go RED first. Re-run the reviewer only if the fixes were substantial.
+Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan path and the base commit. In inline mode, run the `reviewing` skill yourself instead, unless review in inline mode is `subagent`. Save the report to the feature's `<feature>-review.md` before any fix, as the `reviewing` skill's Report file section says; `reviewer` cannot write it, so you do. For each **Must fix** / **Should fix** item: code issues go to `developer`, test issues go to `tester` (respawn as plain subagents if the team is gone; in inline mode you fix them in that role). Behaviour changes still go RED first. Re-run the reviewer only if the fixes were substantial; its report is the next round in the same file.
 
 ## 6. Handoff
 
 With Auto PR on, follow [auto-pr.md](auto-pr.md) instead of the list below.
 
-- Summarise what changed (behaviours, not lines), the test count, and the check result.
+- Summarise what changed (behaviours, not lines), the test count, and the check result. Link the review file.
 - List follow-ups and anything out of scope.
 - Offer follow-ups as new backlog items; add only those the user approves.
 - Draft a commit message with `git-commit-messages`. Do not commit or push without the user's explicit go-ahead.

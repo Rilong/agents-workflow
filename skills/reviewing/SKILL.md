@@ -1,12 +1,12 @@
 ---
 name: reviewing
-description: "How to review a finished feature or fix: find the base and the plan, check the diff against the spec, the tests, the project's rules and ADRs, and report Must fix / Should fix / Nit. Read-only. Used by the reviewer agent, by the lead in inline mode, and by /rh:review."
+description: "How to review a finished feature or fix: find the base and the plan, check the diff against the spec, the tests, the project's rules and ADRs, report Must fix / Should fix / Nit, and save the report in the feature's folder. Never edits code, tests or docs. Used by the reviewer agent, by the lead in inline mode, and by /rh:review."
 user-invocable: false
 ---
 
 # Reviewing
 
-You review a feature after its TDD steps are green. You are READ-ONLY: you may run read-only commands (`git diff`, `git log`, the test suite, static analysis) but you never edit files. You report; someone else fixes.
+You review a feature after its TDD steps are green. You are READ-ONLY: you may run read-only commands (`git diff`, `git log`, the test suite, static analysis) but you never edit code, tests or docs. You report; someone else fixes. The only file a review produces is its [report file](#report-file).
 
 ## Inputs
 
@@ -39,3 +39,36 @@ A green suite proves nothing if the tests were bent to pass. Check each item and
 ## Report
 
 Return a list grouped as **Must fix**, **Should fix**, **Nit**. Each item: file:line, what's wrong, the rule it breaks, and who fixes it (`developer` for code, `tester` for tests). If there is nothing to fix, say "Approved" and the check result.
+
+## Report file
+
+Every review is saved in the feature's folder, next to its spec and plan.
+
+- **Who saves it**: the session that talks to the user, before anything is fixed. The `reviewer` agent has no write access: it returns the report, and the lead saves it.
+- **Path**: the plan's path with `-plan.md` replaced by `-review.md`, for example `docs/features/<YYYY-MM-DD>-<feature>/<feature>-review.md`. Without a plan, use the spec's path the same way. If the work has neither (most bugs), there is no feature folder: save nothing, create no folder, and say in the chat that the report was not saved.
+- **Content**: the whole report, in English, with every finding as it was reported. Don't shorten it, soften it or drop the nits.
+- **Several reviews**: one file per feature. Each review adds a round at the end; earlier rounds are never changed.
+
+```markdown
+# <Feature>: review
+
+## Round 1 · <YYYY-MM-DD>
+
+Reviewed: `<base>`..`<HEAD>`, plus uncommitted changes
+Verdict: Changes needed
+Checks: `composer ci:check` passed
+
+### Must fix
+
+- `app/…/File.php:42`: what's wrong. Rule: the rule it breaks. Fix: `developer`
+
+### Should fix
+
+—
+
+### Nit
+
+—
+```
+
+Commits are short hashes; drop "plus uncommitted changes" when the working tree was clean. The verdict is `Approved` when nothing is under **Must fix** and **Should fix**, else `Changes needed`. Notes that belong at the top of the report (no plan found, no RED handover) go under the Checks line.
