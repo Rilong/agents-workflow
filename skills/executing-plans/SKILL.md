@@ -37,6 +37,6 @@ When the plan is wrong (it contradicts the code, the spec, the project's rules o
 ## After the run
 
 - **Partly**: report what the part changed, the tests run and their result, and the next unticked step. Stop for review. The user commits or asks for the next part.
-- **Full**: after the last part, run the plan's **Verification** section, review the diff (the `reviewer` subagent, or in inline mode as `agent-orchestration` step 5 says), then report per part as above. Ask the user to run the full suite.
+- **Full**: after the last part, run the plan's **Verification** section, review the diff (the `reviewer` subagent, or in inline mode as `agent-orchestration` step 5 says) and save its report as that step says, then report per part as above. Ask the user to run the full suite.
 
 Commit only when the user asks. With Auto PR on (see `agent-orchestration`), the lead commits after each ticked part and runs the full suite, as its `auto-pr.md` says.

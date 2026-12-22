@@ -30,7 +30,7 @@ Only the lead commits, with messages in the `git-commit-messages` format. Its ru
 | The plan is approved | plan, backlog |
 | A step is verified and its box is ticked | the step's tests and code, the plan, the backlog if it changed |
 | A bug fix is verified | the reproducing test, the fix, the backlog |
-| Review fixes are verified | the fixes |
+| The review is over: its fixes are verified, or there was nothing to fix | the fixes, the review file |
 
 - Before each commit, read `git status` and the diff. Stage the files by name, only those this item changed; never secrets, `.env` files or build output.
 - Commit only when the step's tests are green. If a commit hook fails, fix the cause; never use `--no-verify`.
@@ -46,7 +46,7 @@ Only the lead commits, with messages in the `git-commit-messages` format. Its ru
 1. Check that you are on the item's branch, not the default branch, and that the working tree is clean.
 2. Push the branch: `git push -u origin <branch>`.
 3. Open the pull request against the default branch (`gh pr create`). If the branch already has an open one, update it instead. The title follows the commit message format. Use the project's pull request template if there is one; otherwise the body has:
-   - what changed, as behaviours, with links to the spec and the plan
+   - what changed, as behaviours, with links to the spec, the plan and the review
    - the checks you ran and their results
    - anything the user should look at closely: decisions made during the build, review nits left open
    - follow-ups and out-of-scope points
