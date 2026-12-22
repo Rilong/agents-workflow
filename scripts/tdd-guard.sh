@@ -5,6 +5,7 @@
 #   tester    may write only under tests/
 #   developer may write anywhere except tests/
 #   ba        may write only under docs/
+#   reviewer  may write only the review file, *-review.md
 #
 # Bash, developer only: tests/ is frozen during GREEN and REFACTOR.
 #   PreToolUse  copies tests/ to a snapshot.
@@ -112,6 +113,9 @@ case "$role" in
     ;;
   ba)
     [[ "$rel" == docs/* ]] || deny "ba writes only plan and spec files under docs/ ('$rel')."
+    ;;
+  reviewer)
+    [[ "$rel" == *-review.md ]] || deny "reviewer writes only the review file, <feature>-review.md ('$rel'). Report the finding instead of fixing it."
     ;;
 esac
 
