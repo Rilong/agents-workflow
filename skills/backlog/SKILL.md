@@ -66,7 +66,7 @@ An item is ready for `/rh:start` when it passes every rule below. If one fails, 
 
 ## Statuses
 
-| Status | Set when | 
+| Status | Set when |
 |---|---|
 | `backlog` | The item is added (with the user's yes) |
 | `grilled` | The user approved the written spec |
@@ -88,4 +88,4 @@ A **bug** skips `grilled` and `planned`: `backlog` → `in progress` (reproducin
 
 ## Planning stages
 
-When the user asks to plan or re-plan the stages, run the `grill` skill with the product docs (PRD, existing backlog) as input. Questions to settle: how many stages (3–5 is usual), each stage's Goal and Exit, which items belong where, and what is deliberately left for later. Check every item against [Item size](#item-size) and propose splits in the same round. Write the stage sections only after the user confirms the whole split.
+When the user asks to plan or re-plan the stages, run the `grill` skill with the product docs (PRD, existing backlog) as input, up to its confirmed summary: planning stages produces no spec. Questions to settle: how many stages (3–5 is usual), each stage's Goal and Exit, which items belong where, and what is deliberately left for later. Check every item against [Item size](#item-size) and propose splits in the same round. Write the stage sections only after the user confirms the whole split.

@@ -6,7 +6,7 @@ agents/*.md is the single source of truth. Run this after changing an agent:
     python3 scripts/build-codex.py
 
 Codex has no agent teams, SendMessage or plugin hooks, so the generated agents
-run as plain subagents (see "Without agent teams" in skills/agent-orchestration).
+run as plain subagents (see "Subagents and inline" in skills/agent-orchestration).
 """
 import json
 import pathlib

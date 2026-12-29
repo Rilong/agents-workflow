@@ -46,16 +46,6 @@ Copy [`skeleton.md`](skeleton.md) and fill it, in English. Sections, in this ord
 - **Concrete values** where they matter to the outcome (`2000 characters`, `another user's note`), not "valid" or "too long".
 - **English only.** The whole spec is written in English, whatever language you speak with the user, so scenario names stay valid Pest test names and the spec reads the same as the code.
 
-## How the spec is used
-
-- **`ba`** turns each requirement (or a few that share a slice) into a plan step and each scenario into a row of that step's Tests table, with the scenario ID in its **Spec** column and the scenario name as the test name. Open questions go back to the lead before planning.
-- **`tester`** writes `it('<scenario name>')` for each row: GIVEN → arrange, WHEN → act, THEN → assert.
-- **`reviewer`** checks both directions: every scenario ID in the spec has a test, and every new test traces to a scenario ID.
-
 ## Done
 
-The spec is done when every requirement has a SHALL sentence and at least two scenarios, every scenario has GIVEN, WHEN and THEN, every scenario name reads as a test name, Open questions is empty or fully answered, and the user has approved the written file.
-
-## Approval
-
-After writing or reformatting the spec, stop. Show the user its path, the requirements with their scenario names, and any open questions, ask for explicit approval, and end your turn. Do not hand the spec to `ba` or start a plan until the user says yes, even if the skill that called you says to hand it on: the user agreed to a summary, not to this file. Edits go into the spec and come back for approval again.
+The spec is done when every requirement has a SHALL sentence and at least two scenarios, every scenario has GIVEN, WHEN and THEN, every scenario name reads as a test name, and Open questions is empty or fully answered. This skill ends with the written file: approving it and planning from it belong to `agent-orchestration`.

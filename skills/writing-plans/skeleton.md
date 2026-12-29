@@ -8,8 +8,8 @@
 
 ## Sources
 
-- [<Spec name>](docs/<spec>.md)
-- [ADR <NNNN>: <title>](docs/adr/<NNNN>-<slug>.md)
+- [<Feature>: spec](<feature>-spec.md)
+- [ADR <NNNN>: <title>](../../adr/<NNNN>-<slug>.md)
 - `CONTEXT.md` § <section>
 
 ## Constraints
