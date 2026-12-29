@@ -66,7 +66,7 @@ request
 4. Build       team: tester + developer, per step: RED → GREEN → REFACTOR → VERIFY
   │
   ▼
-5. Review      reviewer (subagent) → review file → fixes go back to the team
+5. Review      reviewer (subagent) → review file → fixes go to tester / developer
   │
   ▼
 6. Handoff     summary + commit message draft (no commit without the user), or an open PR with Auto PR on
@@ -107,18 +107,18 @@ Show the user the plan path, the step list, and the **test list** (test names gr
 
 Set the item to `in progress`. In `subagents` and `inline` mode, see [Subagents and inline](#subagents-and-inline).
 
-In `teams` mode, first create the team: spawn both teammates at once, before any RED, using the `tester` and `developer` agent types, named `tester` and `developer`, in the same team. Give both the plan path and tell them which step is current. Do not spawn `tester` or `developer` as separate plain subagents per phase, and do not relay between them: they message each other directly. Then run the plan with `executing-plans`. For each unticked step:
+In `teams` mode, every step gets its own team. At the start of step N, before its RED, spawn both teammates at once, using the `tester` and `developer` agent types, named `tester-<N>` and `developer-<N>`, in the same team. Give both the plan path, the step number, each other's name (where their instructions say `tester` or `developer`, that is who they message), and any decision from an earlier step that this one needs and the plan does not record. Do not spawn `tester` or `developer` as separate plain subagents per phase, and do not relay between them: they message each other directly. Then run the plan with `executing-plans`. For each unticked step:
 
-1. Tell `tester`: "Step N: RED". Tester writes the tests, proves they fail for the right reason, and messages `developer`.
+1. In `teams` mode, spawn the step's team. Tell `tester`: "Step N: RED". Tester writes the tests, proves they fail for the right reason, and messages `developer`.
 2. `developer` goes GREEN, then REFACTOR, and messages `tester`.
 3. `tester` verifies (re-runs, runs the module's tests, may add an edge-case RED and loop) and tells you "Step N verified green".
-4. You tick the step in the plan file and start the next step.
+4. You tick the step in the plan file. In `teams` mode, shut both teammates down and wait until they have stopped. Then start the next step.
 
-Keep the same two teammates for the whole feature: they keep context between steps. If a teammate stalls or disagrees with the other, decide or ask the user. Shut both down after the last step.
+A team lives for one step, so context does not carry over to the next one. Never give a teammate a second step, and never message a teammate from an earlier step: that brings it back with its old context. If a teammate stalls or disagrees with the other, decide or ask the user.
 
 ## 5. Review
 
-Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan path and the base commit. In inline mode, run the `reviewing` skill yourself instead, unless review in inline mode is `subagent`. Whoever reviews saves the report to the feature's `<feature>-review.md`, as the `reviewing` skill's Report file section says. Check that the file has this round before any fix; if `reviewer` could not write it, save its report yourself. For each **Must fix** / **Should fix** item: code issues go to `developer`, test issues go to `tester` (respawn as plain subagents if the team is gone; in inline mode you fix them in that role). Behaviour changes still go RED first. Re-run the reviewer only if the fixes were substantial; its report is the next round in the same file.
+Set the item to `review`. Spawn `reviewer` as a plain subagent with the plan path and the base commit. In inline mode, run the `reviewing` skill yourself instead, unless review in inline mode is `subagent`. Whoever reviews saves the report to the feature's `<feature>-review.md`, as the `reviewing` skill's Report file section says. Check that the file has this round before any fix; if `reviewer` could not write it, save its report yourself. For each **Must fix** / **Should fix** item: code issues go to `developer`, test issues go to `tester` (spawn them as new plain subagents, without a `name`; in inline mode you fix them in that role). Behaviour changes still go RED first. Re-run the reviewer only if the fixes were substantial; its report is the next round in the same file.
 
 ## 6. Handoff
 
@@ -133,6 +133,12 @@ With Auto PR on, follow [auto-pr.md](auto-pr.md) instead of the list below.
 ## Subagents and inline
 
 In `subagents` mode (also `teams` with agent teams off, and Codex), run the same pipeline with plain subagents, in order: grill (you) → spec approval → `ba` → `devil` (give it the plan path; pass its objections back to `ba`, at most two rounds) → per step `tester` → `developer` → `tester` → `reviewer`. Each subagent returns its handover message to you; you pass it to the next one.
+
+**Fresh subagents for every step.** Context must not carry over from one step to the next:
+
+- For each step, spawn a new `tester` and a new `developer`. Never continue a subagent from an earlier step, by `SendMessage` or by resuming it. Within one step you may continue that step's own subagents (VERIFY, a fix, a second RED).
+- Spawn them without a `name`: while agent teams are enabled, a named subagent starts as a teammate, which stays alive and keeps its context.
+- A new subagent knows nothing about earlier steps, so give it the plan path, the step number, the handover message it continues from, and any decision from an earlier step that this one needs and the plan does not record.
 
 In `inline` mode, run the same order yourself, as each role in turn (see [Mode](#mode)): grill → spec approval → write the plan as `ba` → critique it as `devil` and fix it as `ba` (at most two rounds) → approval → per step RED as `tester`, GREEN and REFACTOR as `developer`, VERIFY as `tester` → review. Keep each handover short in the conversation, so the next role starts from it.
 
