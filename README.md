@@ -20,7 +20,7 @@ Pick who plays the roles in `/config` (plugin settings, needs Claude Code 2.1.27
 
 | `agents_mode` | Plan, Build | Review |
 |---|---|---|
-| `teams` (default) | agent teams; plain subagents when teams are off | `reviewer` subagent |
+| `teams` (default) | agent teams, a new `tester` + `developer` team for every plan step; plain subagents when teams are off | `reviewer` subagent |
 | `subagents` | plain subagents, one after another; new ones for every plan step, so context does not carry over | `reviewer` subagent |
 | `inline` | the main session plays every role, reading each role's `agents/*.md` | the main session, or a `reviewer` subagent when `inline_review` is `subagent` (default `inline`) |
 
