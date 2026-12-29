@@ -1,6 +1,6 @@
 # agents-workflow
 
-A Claude Code plugin (`rh`) for building Laravel + Inertia + Vue features with subagents, agent teams and TDD. The same agents are generated for Codex.
+A Claude Code plugin (`rh`) for building Laravel + Inertia + Vue features with subagents, agent teams and TDD.
 
 ## The workflow
 
@@ -83,7 +83,7 @@ The plugin holds only the **process**. Everything about a specific project stays
 - Stack skills (`laravel-best-practices`, `inertia-vue-development`, `wayfinder-development`, `tailwindcss-development`, `testing-best-practices`, …) come from **Laravel Boost** in the project.
 - Project rules (architecture, conventions, check commands) live in the project's **`AGENTS.md` / `CLAUDE.md`** and **ADRs**. Agents read them first, and they win over the plugin.
 
-## Install (Claude Code)
+## Install
 
 In the project, merge [`templates/claude-settings.json`](templates/claude-settings.json) into `.claude/settings.json`. It enables agent teams, registers this repo as a marketplace and enables the plugin, so Claude Code offers to install it when the project is opened. Or by hand:
 
@@ -95,13 +95,3 @@ In the project, merge [`templates/claude-settings.json`](templates/claude-settin
 Update with `/plugin marketplace update rilong-agents-workflow`. Agents are named `rh:ba`, `rh:tester`, …; skills run as `/rh:tdd`, `/rh:agent-orchestration`, ….
 
 Develop the plugin locally with `claude --plugin-dir /path/to/agents-workflow` and check it with `claude plugin validate .`.
-
-## Install (Codex)
-
-Codex has no agent teams, SendMessage, plugin hooks or plugin settings, so it always runs the same pipeline in `subagents` mode (see "Subagents and inline" in the orchestration skill).
-
-```
-scripts/install-codex.sh /path/to/project
-```
-
-This copies `.codex/agents/*.toml` and the skills into the project, with the agents mode fixed to `subagents` and Auto PR `off`. The `.toml` files are generated from `agents/*.md`: after editing an agent, run `python3 scripts/build-codex.py`.

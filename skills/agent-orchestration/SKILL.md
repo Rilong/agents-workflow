@@ -133,7 +133,7 @@ With Auto PR on, follow [auto-pr.md](auto-pr.md) instead of the list below.
 
 ## Subagents and inline
 
-In `subagents` mode (also `teams` with agent teams off, and Codex), run the same pipeline with plain subagents, in order: grill (you) → spec approval → `ba` → `devil` (give it the plan path; pass its objections back to `ba`, at most two rounds) → per step `tester` → `developer` → `tester` → `reviewer`. Each subagent returns its handover message to you; you pass it to the next one.
+In `subagents` mode (also `teams` with agent teams off), run the same pipeline with plain subagents, in order: grill (you) → spec approval → `ba` → `devil` (give it the plan path; pass its objections back to `ba`, at most two rounds) → per step `tester` → `developer` → `tester` → `reviewer`. Each subagent returns its handover message to you; you pass it to the next one.
 
 **Fresh subagents for every step.** Context must not carry over from one step to the next:
 
