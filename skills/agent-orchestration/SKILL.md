@@ -114,7 +114,7 @@ In `teams` mode, first create the team: spawn both teammates at once, before any
 3. `tester` verifies (re-runs, runs the module's tests, may add an edge-case RED and loop) and tells you "Step N verified green".
 4. You tick the step in the plan file and start the next step.
 
-Keep the same two teammates for the whole feature: they keep context between steps. If a teammate stalls or disagrees with the other, decide or ask the user. Shut both down after the last step.
+In `teams` mode only, keep the same two teammates for the whole feature: they keep context between steps. If a teammate stalls or disagrees with the other, decide or ask the user. Shut both down after the last step.
 
 ## 5. Review
 
@@ -133,6 +133,12 @@ With Auto PR on, follow [auto-pr.md](auto-pr.md) instead of the list below.
 ## Subagents and inline
 
 In `subagents` mode (also `teams` with agent teams off, and Codex), run the same pipeline with plain subagents, in order: grill (you) → spec approval → `ba` → `devil` (give it the plan path; pass its objections back to `ba`, at most two rounds) → per step `tester` → `developer` → `tester` → `reviewer`. Each subagent returns its handover message to you; you pass it to the next one.
+
+**Fresh subagents for every step.** Context must not carry over from one step to the next:
+
+- For each step, spawn a new `tester` and a new `developer`. Never continue a subagent from an earlier step, by `SendMessage` or by resuming it. Within one step you may continue that step's own subagents (VERIFY, a fix, a second RED).
+- Spawn them without a `name`: while agent teams are enabled, a named subagent starts as a teammate, which stays alive and keeps its context.
+- A new subagent knows nothing about earlier steps, so give it the plan path, the step number, the handover message it continues from, and any decision from an earlier step that this one needs and the plan does not record.
 
 In `inline` mode, run the same order yourself, as each role in turn (see [Mode](#mode)): grill → spec approval → write the plan as `ba` → critique it as `devil` and fix it as `ba` (at most two rounds) → approval → per step RED as `tester`, GREEN and REFACTOR as `developer`, VERIFY as `tester` → review. Keep each handover short in the conversation, so the next role starts from it.
 
