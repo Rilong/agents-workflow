@@ -46,44 +46,43 @@ Pick the type that matches the *primary* intent of the change.
 
 A scope is a noun in parentheses naming what changed. Two valid styles, matching what the codebase already uses:
 
-- **PascalCase component / class name** for a specific unit — e.g. `ProductItem`, `Checkout`, `InstallmentSelection`, `MonoInstallmentService`.
-- **lowercase feature domain** for cross-cutting work — e.g. `installments`, `orders`.
+- **PascalCase component / class name** for a specific unit — e.g. `ContactForm`, `Heading`, `CreateOrderAction`.
+- **lowercase feature domain** for cross-cutting work — e.g. `contacts`, `orders`.
 
-Multiple related scopes may be comma-separated: `feat(PaymentForm, SwitcherForms): ...`.
+Multiple related scopes may be comma-separated: `feat(ContactForm, OrderForm): ...`.
 
 ## Description
 
 - Start lowercase, write in the imperative ("add", "fix", "redesign", "update", "extract", "correct").
 - No trailing period.
 - Keep it concise — aim for ≤ 72 characters where practical.
-- A comma-joined clause is fine for two related parts: `refactor(Installment): extract CreateInstallmentOrderAction, narrow return type to string`.
+- A comma-joined clause is fine for two related parts: `refactor(orders): extract CreateOrderAction, narrow return type to string`.
 
 ## Breaking Changes
 
 Per spec, a breaking change MUST be flagged. To stay one-line, **prefer the `!` indicator** before the colon:
 
 ```
-feat(api)!: drop support for legacy installment payload
+feat(api)!: drop support for the legacy payload
 ```
 
 If a fuller explanation is unavoidable, the spec's footer form is the only case where a body/footer is allowed (`BREAKING CHANGE:` must be uppercase):
 
 ```
-feat(api)!: drop support for legacy installment payload
+feat(api)!: drop support for the legacy payload
 
 BREAKING CHANGE: the v1 callback schema is no longer accepted
 ```
 
-## Examples (from this repo)
+## Examples
 
 ```
-feat(ProductItem): add image preview button with hover overlay
-fix(Product): handle null selectedCategory in template rendering
-refactor(orders): fix namespace reference for InstallmentOrdersRelationManager
-style(RoundedCard): update font weight for title in Heading component
-docs(Checkout): plan of dedicated error page implementation
-test(Installment): complete Phase 7 test suite
-feat(installments): consolidate webhook into checkout.webhook route
+feat(contacts): add notes to the contact page
+fix(ContactForm): handle an empty phone number
+refactor(orders): extract CreateOrderAction from the controller
+style(Heading): update font weight for the title
+docs(contacts): add the notes implementation plan
+test(contacts): cover notes of another user
 ```
 
 ## Hard Rules
@@ -91,7 +90,7 @@ feat(installments): consolidate webhook into checkout.webhook route
 1. **Never commit automatically.** Only commit when the user explicitly asks. Draft the message and wait.
 2. Before committing, show `git status` / `git diff` so the user can review.
 3. Never `git push` or run destructive git commands without explicit approval.
-   In an `agent-orchestration` run with Auto PR on, the setting is the user's approval for rules 1–3 on the item's branch. It never covers destructive commands.
+   Approval the user has already given, in the request or through a setting made for it, counts for rules 1–3 within its limits. It never covers destructive commands.
 4. One subject line only (the sole exception is a `BREAKING CHANGE:` footer).
 5. **Never** add a `Co-Authored-By` trailer.
 6. **Never** mention AI tools (Claude, Codex, Copilot, etc.) anywhere in the message.
@@ -103,4 +102,4 @@ feat(installments): consolidate webhook into checkout.webhook route
 2. Choose the `type` from the primary intent and the `scope` from the affected component/domain.
 3. Flag a breaking change with `!` if applicable.
 4. Write the one-line message.
-5. If the user asked to commit (or Auto PR covers it), run `git commit -m "<message>"`. Otherwise present the message for approval.
+5. If the user asked to commit (or has already approved it), run `git commit -m "<message>"`. Otherwise present the message for approval.

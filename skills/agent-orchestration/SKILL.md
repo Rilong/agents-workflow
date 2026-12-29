@@ -48,8 +48,8 @@ request
   │
   ▼
 0. Triage ── trivial ──────────────────────────────► do it, done
-  │ bug                                   ▼
-  │                       tester writes reproducing test (RED) → developer fixes → 4
+  ├─ bug ──► tester writes reproducing test (RED) → developer fixes → 5
+  │
   ▼ feature
 1. Grill       you + the user, in rounds  →  spec file (+ glossary terms, ADRs)
   │
@@ -99,20 +99,21 @@ In `subagents` and `inline` mode, see [Subagents and inline](#subagents-and-inli
 - If `devil` escalates an unresolved objection, ask the user and relay the answer.
 - When `devil` reports "No further objections", shut both teammates down.
 
+In any mode, if `ba` returns a split proposal instead of a plan (the feature is too big), take it to the user as Item size in the `backlog` skill says, then have the first slice planned.
+
 ## 3. Approve (hard gate)
 
 Show the user the plan path, the step list, and the **test list** (test names grouped by step). Ask for explicit approval. Edits the user asks for go back to `ba` (as a plain subagent is enough; in inline mode you make them as `ba`). Never start step 4 without approval. After approval, set the item to `planned` and link the plan.
 
 ## 4. Build (one step at a time)
 
-Set the item to `in progress`. In `subagents` and `inline` mode, see [Subagents and inline](#subagents-and-inline).
+Set the item to `in progress` and run the plan with `executing-plans`: it holds the loop inside a step, the ticking, and what to do when the plan is wrong. This section only says who plays the roles and how long they live. After the last step, go to step 5; if the user asked for one step only, stop after it.
 
-In `teams` mode, every step gets its own team. At the start of step N, before its RED, spawn both teammates at once, using the `tester` and `developer` agent types, named `tester-<N>` and `developer-<N>`, in the same team. Give both the plan path, the step number, each other's name (where their instructions say `tester` or `developer`, that is who they message), and any decision from an earlier step that this one needs and the plan does not record. Do not spawn `tester` or `developer` as separate plain subagents per phase, and do not relay between them: they message each other directly. Then run the plan with `executing-plans`. For each unticked step:
+In `subagents` and `inline` mode, see [Subagents and inline](#subagents-and-inline). In `teams` mode, every step gets its own team:
 
-1. In `teams` mode, spawn the step's team. Tell `tester`: "Step N: RED". Tester writes the tests, proves they fail for the right reason, and messages `developer`.
-2. `developer` goes GREEN, then REFACTOR, and messages `tester`.
-3. `tester` verifies (re-runs, runs the module's tests, may add an edge-case RED and loop) and tells you "Step N verified green".
-4. You tick the step in the plan file. In `teams` mode, shut both teammates down and wait until they have stopped. Then start the next step.
+1. At the start of step N, before its RED, spawn both teammates at once, using the `tester` and `developer` agent types, named `tester-<N>` and `developer-<N>`, in the same team. Give both the plan path, the step number, each other's name (where their instructions say `tester` or `developer`, that is who they message), and any decision from an earlier step that this one needs and the plan does not record. Do not spawn them as separate plain subagents per phase.
+2. Tell `tester`: "Step N: RED". They run RED → GREEN → REFACTOR → VERIFY by messaging each other directly; do not relay between them. `tester` tells you "Step N verified green".
+3. Once the step's box is ticked, shut both teammates down and wait until they have stopped. Then start the next step.
 
 A team lives for one step, so context does not carry over to the next one. Never give a teammate a second step, and never message a teammate from an earlier step: that brings it back with its old context. If a teammate stalls or disagrees with the other, decide or ask the user.
 

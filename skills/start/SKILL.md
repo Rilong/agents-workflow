@@ -14,10 +14,10 @@ Start backlog item **#$ARGUMENTS**.
 3. If the item is `backlog` and fails Item size in the `backlog` skill ("and" or a list in the title, several behaviours), say so and propose the split before starting. Start the first slice only after the user's yes, or the whole item if they keep it.
 4. Create the branch from the up-to-date default branch: `<type>/<id>-<kebab-title>`, for example `feat/12-contact-notes`. If the item already lists a branch, switch to it instead. Add the branch to the item's line.
 5. Enter the `agent-orchestration` pipeline at the item's status tag:
-   - `backlog`, `feat` or `chore` → step 1, Grill, starting from the item's title and notes.
+   - `backlog`, `feat` or `chore` → the Grill phase, starting from the item's title and notes.
    - `backlog`, `bug` → the bug path: reproducing test first.
-   - `grilled` → step 2, Plan, from the linked spec.
-   - `planned` → step 4, Build, with `executing-plans` on the linked plan.
-   - `in progress` → resume `executing-plans` at the first unticked step.
-   - `review` → step 5, Review.
+   - `grilled` → the Plan phase, from the linked spec.
+   - `planned` → the Build phase, on the linked plan.
+   - `in progress` → the Build phase, from the first unticked step.
+   - `review` → the Review phase.
 6. Keep the item's status and links current with the `backlog` skill as the pipeline moves.

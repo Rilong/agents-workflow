@@ -57,6 +57,25 @@ In `teams` and `subagents` mode, the "May write" column is enforced by the `tdd-
 | `backlog` | Tracks features and bugs in `docs/BACKLOG.md`, grouped into stages; keeps items to one thin vertical slice and splits oversized ones; plans and closes stages with the user |
 | `start` | `/rh:start <id>`: branch for a backlog item and enter the pipeline at its phase |
 
+### Who owns which rule
+
+Every rule has one owner. The others point to it instead of repeating it, and only `agent-orchestration` knows what comes before and after a phase.
+
+| Rule | Owner |
+|---|---|
+| Order of phases, approval gates, who plays a role and for how long, when to commit | `agent-orchestration` (with Auto PR: its `auto-pr.md`) |
+| Questions to the user until the understanding is shared | `grill` |
+| What a spec looks like | `writing-specs` |
+| What a plan looks like, step size | `writing-plans` |
+| The loop inside a plan, ticking steps | `executing-plans` |
+| RED, GREEN, REFACTOR, VERIFY; what to test and fake | `tdd` |
+| Review checks, report format and file | `reviewing` |
+| Backlog format, statuses, item size | `backlog` |
+| Commit message format | `git-commit-messages` |
+| One role's input, limits and handover message | `agents/<role>.md` |
+
+Phase numbers are used only inside `agent-orchestration`; everything else names the phase.
+
 ## What lives where
 
 The plugin holds only the **process**. Everything about a specific project stays in that project:

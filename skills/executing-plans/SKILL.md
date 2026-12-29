@@ -7,7 +7,7 @@ description: "Use when asked to execute, implement, or continue an implementatio
 
 The plan's **Steps** checklist is the unit of work: each numbered step is one **part**, and its `## <N>. <Step name>` section holds every file the part touches, in build order. The checkboxes are the progress record, so a run can stop and a later run resumes from them.
 
-You are the **lead**: you run the parts, tick the boxes and report. `tester` and `developer` below are roles. The agents mode in `agent-orchestration` decides who plays them: in `teams` mode they are the two teammates of one team, who message each other directly, a new team for every part, shut down when its box is ticked; in `subagents` mode they are plain subagents you call in turn, new ones for every part, never continued from an earlier part; in both you don't write the step's tests or code yourself; in `inline` mode you play each role in turn, after reading its instructions in `${CLAUDE_PLUGIN_ROOT}/agents/tester.md` or `developer.md`. See `tdd` for the rules.
+You are the **lead**: you run the parts, tick the boxes and report. `tester` and `developer` below are roles. This skill holds only the loop inside a plan. Who plays the roles, how they are spawned and shut down, and what comes before and after the plan is in `agent-orchestration`: read it first if you are not already in its pipeline. The TDD rules are in `tdd`.
 
 ## Mode
 
@@ -16,7 +16,7 @@ You are the **lead**: you run the parts, tick the boxes and report. `tester` and
 
 In Full mode, when `TaskCreate` is available, create one task per unticked step at the start; set each to in progress when its part starts and completed when its box is ticked. The checkboxes stay the progress record, since tasks do not outlive the session.
 
-With Auto PR on (see `agent-orchestration`), the mode is Full unless the user names one part. Otherwise, when the user's request does not say which, ask with `AskUserQuestion` (Partly first, as the recommended option). In Partly mode, the part is the first unticked step unless the user names a step number.
+Use the mode the user or the pipeline names. When neither does, ask with `AskUserQuestion` (Partly first, as the recommended option). In Partly mode, the part is the first unticked step unless the user names a step number.
 
 ## Running one part
 
@@ -36,7 +36,7 @@ When the plan is wrong (it contradicts the code, the spec, the project's rules o
 
 ## After the run
 
-- **Partly**: report what the part changed, the tests run and their result, and the next unticked step. Stop for review. The user commits or asks for the next part.
-- **Full**: after the last part, run the plan's **Verification** section, review the diff (the `reviewer` subagent, or in inline mode as `agent-orchestration` step 5 says), check that its report is saved as that step says, then report per part as above. Ask the user to run the full suite.
+- **Partly**: report what the part changed, the tests run and their result, and the next unticked step. Then stop.
+- **Full**: after the last part, run the plan's **Verification** section, then report per part as above.
 
-Commit only when the user asks. With Auto PR on (see `agent-orchestration`), the lead commits after each ticked part and runs the full suite, as its `auto-pr.md` says.
+Review, commits and handoff are not part of this skill: `agent-orchestration` takes over from here.

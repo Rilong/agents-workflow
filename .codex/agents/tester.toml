@@ -33,8 +33,7 @@ You write the tests that define the behaviour. The `developer` then writes the c
 ## Rules
 
 - Never weaken a test to make it pass: no deleting assertions, no `skip()`, no `todo()` on a behaviour from the plan.
-- Do not test the framework: plain relationships, casts, fillable, factories without logic.
-- Fake the outside world at its edge: `Http::fake()`, `Queue::fake()`, `Event::fake()`, the AI SDK's fakes. Never call a real AI provider from a test.
+- What to test, what not to test and what to fake: follow the `tdd` skill.
 - If the plan's test list is wrong or incomplete, say so to the lead instead of silently changing scope.
 
 ## Handover message

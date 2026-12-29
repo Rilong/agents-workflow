@@ -1,11 +1,11 @@
 ---
 name: grill
-description: "Interview the user in rounds until you share one understanding of a feature, then write it down as a spec (and glossary terms or ADRs where they crystallise). First phase of the agent-orchestration pipeline, before ba plans. Use when starting a feature, when a request is vague, or when the user says grill, grill me, stress-test, shared understanding. Українською: допитай мене, грилінг, уточни вимоги, спільне бачення, обговорімо фічу."
+description: "Interview the user in rounds until you share one understanding of a feature, then write it down as a spec (and glossary terms or ADRs where they crystallise). First phase of the agent-orchestration pipeline. Use when starting a feature, when a request is vague, or when the user says grill, grill me, stress-test, shared understanding. Українською: допитай мене, грилінг, уточни вимоги, спільне бачення, обговорімо фічу."
 ---
 
 # Grill
 
-Interview the user relentlessly until you reach a **shared understanding** of what to build, then write it down so `ba` can plan from it. You run this yourself, in the main session: only you can talk to the user. Adapted from Matt Pocock's `grilling` and `domain-modeling` skills (MIT, see `THIRD_PARTY_NOTICES.md`).
+Interview the user relentlessly until you reach a **shared understanding** of what to build, then write it down as a spec. You run this yourself, in the main session: only you can talk to the user. Adapted from Matt Pocock's `grilling` and `domain-modeling` skills (MIT, see `THIRD_PARTY_NOTICES.md`).
 
 ## Before the first round
 
@@ -48,4 +48,4 @@ The session is done when the frontier is empty: every branch visited, nothing si
 
 1. Summarise the shared understanding in a few lines and ask the user to confirm it. Don't move on without a yes.
 2. Write the spec with the `writing-specs` skill: its format, location and rules for requirements and scenarios. Every scenario agreed in the rounds becomes one numbered GIVEN/WHEN/THEN scenario there.
-3. Hand the spec path to `ba` (step 2 of `agent-orchestration`).
+3. Report the spec path. The grill ends here: what happens to the spec next is decided by `agent-orchestration`.
