@@ -93,7 +93,7 @@ test(contacts): cover notes of another user
    Approval the user has already given, in the request or through a setting made for it, counts for rules 1–3 within its limits. It never covers destructive commands.
 4. One subject line only (the sole exception is a `BREAKING CHANGE:` footer).
 5. **Never** add a `Co-Authored-By` trailer.
-6. **Never** mention AI tools (Claude, Codex, Copilot, etc.) anywhere in the message.
+6. **Never** mention AI tools (Claude, Copilot, etc.) anywhere in the message.
 7. No change statistics (file counts, lines added/removed).
 
 ## Workflow
